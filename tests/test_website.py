@@ -93,6 +93,26 @@ def test_motion_respects_reduced_motion():
     assert "prefers-reduced-motion: reduce" in html_text
 
 
+def test_checker_buttons_ask_for_access_until_the_app_is_public():
+    html_text = (SITE / "index.html").read_text(encoding="utf-8")
+    # main.js hides js-app-strict buttons until appUrl is set, so they keep their live label.
+    links = re.findall(r'<a [^>]*class="([^"]*)"[^>]*>([^<]*)</a>', html_text)
+    labels = [
+        label for classes, label in links
+        if "js-app" in classes.split() and "js-app-strict" not in classes.split()
+    ]
+    assert labels, "expected checker buttons"
+    assert all(label == "Request access" for label in labels), labels
+    assert "data-live-label" in html_text
+    assert 'class="draft-tag"' not in html_text
+
+
+def test_page_does_not_reveal_detector_internals():
+    page = (SITE / "index.html").read_text(encoding="utf-8").lower()
+    for term in ("deberta", "burrows", "binoculars", "lightgbm", "style traits", "language model"):
+        assert term not in page, term
+
+
 def test_nav_and_footer_use_skolfie_logo():
     html_text = (SITE / "index.html").read_text(encoding="utf-8")
     nav = html_text.split('<header class="nav"', 1)[1].split("</header>", 1)[0]

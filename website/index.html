@@ -31,7 +31,7 @@
   <header class="nav" id="top">
     <div class="wrap nav__inner">
       <a class="brand" href="#top" aria-label="Skolfie home">
-        <img class="logo" src="assets/logo.svg" alt="Skolfie" width="113" height="26">
+        <img class="logo" src="assets/logo.svg" alt="Skolfie" width="125" height="29">
       </a>
       <button class="nav__toggle" aria-expanded="false" aria-controls="nav-links">
         <span class="sr">Menu</span><span class="bars" aria-hidden="true"></span>
@@ -41,7 +41,7 @@
         <a href="#why">Why Skolfie</a>
         <a href="#who">Who it's for</a>
         <a href="#responsible">Responsible use</a>
-        <a class="btn btn--pill btn--small js-app" href="#try">Open the checker</a>
+        <a class="btn btn--primary btn--small js-app" href="#try" data-live-label="Open the checker">Request access</a>
       </nav>
     </div>
   </header>
@@ -49,18 +49,21 @@
   <main id="main">
     <!-- Hero -->
     <section class="hero">
-      <div class="hero__photo" aria-hidden="true"><div class="hero__img"></div></div>
-      <div class="hero__fade" aria-hidden="true"></div>
       <div class="wrap hero__inner">
-        <h1 class="js-words">Know when an essay was written by&nbsp;AI.</h1>
-        <div class="cta" data-reveal>
-          <a class="btn btn--primary js-app" href="#try">Check a text</a>
+        <h1>A fair second look at student&nbsp;writing.</h1>
+        <p class="hero__sub">Skolfie helps teachers recognise their students’ own work, with clear reasons behind every result.</p>
+        <div class="cta">
+          <a class="btn btn--primary js-app" href="#try" data-live-label="Check a text">Request access</a>
           <a class="btn btn--ghost" href="#how">See how it works <span aria-hidden="true">→</span></a>
         </div>
       </div>
+    </section>
 
-      <!-- Product demo: live UI animation, driven by demo.js -->
+    <!-- Product demo: live UI animation, driven by demo.js. Its own section, on a warm grey panel,
+         so the first screen belongs to the headline. -->
+    <section class="showcase" aria-label="Product demo">
       <div class="wrap">
+        <div class="showcase__panel">
         <figure class="mock demo" data-reveal aria-labelledby="demo-title">
           <div class="mock__bar">
             <span class="dot"></span><span class="dot"></span><span class="dot"></span>
@@ -70,7 +73,7 @@
           <div class="demo__stage js-demo-stage" aria-hidden="true">
             <!-- 1. Intro -->
             <div class="scene scene--intro" data-scene="intro">
-              <p class="demo__serif">Is this essay really&nbsp;theirs?</p>
+              <p class="demo__serif">Every student deserves a fair&nbsp;read.</p>
             </div>
 
             <!-- 2-7. The app -->
@@ -191,7 +194,7 @@
             <div class="demo__end">
               <div class="demo__endbtns">
                 <button type="button" class="btn btn--ghost js-replay">↺ Watch again</button>
-                <a class="btn btn--primary js-app" href="#try">Check a text</a>
+                <a class="btn btn--primary js-app" href="#try" data-live-label="Check a text">Request access</a>
               </div>
             </div>
           </div>
@@ -208,7 +211,7 @@
           <!-- Same story as text, for screen readers and as the content of the demo. -->
           <ol class="sr js-transcript"></ol>
         </figure>
-        <p class="fine demo__note">Product demo with a made-up essay. Mixed highlights are being retrained for the newest AI models, EU hosting is being set up, and class-folder checks run in a notebook for now.</p>
+        </div>
       </div>
     </section>
 
@@ -221,7 +224,6 @@
           <div class="stat" data-reveal><p class="stat__value">Real essays</p><p class="stat__label">The new tests use real student writing, AI models from several companies, and essays typed in Word.</p></div>
           <div class="stat" data-reveal><p class="stat__value">Error margins</p><p class="stat__label">We will publish detection and false-alarm rates with their error margins, including for English learners.</p></div>
         </div>
-        <p class="fine">Until then, treat every verdict as a reason to talk with the student, not as proof (<a href="#responsible">responsible use</a>).</p>
       </div>
     </section>
 
@@ -229,70 +231,58 @@
     <section class="section" id="how" aria-labelledby="how-title">
       <div class="wrap">
         <p class="eyebrow" data-reveal>How it works</p>
-        <h2 id="how-title" data-reveal>Several detectors. One clear answer.</h2>
+        <h2 id="how-title" data-reveal><span class="soft">Four steps.</span> You stay in charge.</h2>
 
-        <div class="chips" data-reveal role="tablist" aria-label="Parts of the detector">
-          <button role="tab" aria-selected="true" aria-controls="p-style" id="t-style">Writing style</button>
-          <button role="tab" aria-selected="false" aria-controls="p-lang" id="t-lang" tabindex="-1">Language model</button>
-          <button role="tab" aria-selected="false" aria-controls="p-pred" id="t-pred" tabindex="-1">Predictability</button>
-          <button role="tab" aria-selected="false" aria-controls="p-mixed" id="t-mixed" tabindex="-1">Mixed texts</button>
-          <button role="tab" aria-selected="false" aria-controls="p-why" id="t-why" tabindex="-1">Reasons</button>
-        </div>
-
-        <div class="panels">
-          <div class="panel" role="tabpanel" id="p-style" aria-labelledby="t-style">
-            <h3>Writing style</h3>
-            <p>About 130 style traits, including Burrows' Delta.</p>
+        <dl class="features" data-reveal>
+          <div class="feature">
+            <dt><span class="feature__n">01</span>Add the text</dt>
+            <dd>Paste a student's essay, or upload a Word, PDF or text file.</dd>
           </div>
-          <div class="panel" role="tabpanel" id="p-lang" aria-labelledby="t-lang" hidden>
-            <h3>Language model</h3>
-            <p>A DeBERTa model fine-tuned on human and AI texts, including fresh essays from current models.</p>
+          <div class="feature">
+            <dt><span class="feature__n">02</span>Skolfie reads it closely</dt>
+            <dd>Several independent checks look at the writing from different angles, and their results are weighed together.</dd>
           </div>
-          <div class="panel" role="tabpanel" id="p-pred" aria-labelledby="t-pred" hidden>
-            <h3>Predictability</h3>
-            <p>How predictable each word is to two open language models.</p>
+          <div class="feature">
+            <dt><span class="feature__n">03</span>You get a clear result</dt>
+            <dd>Human, AI or Mixed, with plain-language reasons, and a note when a text is too short to judge.</dd>
           </div>
-          <div class="panel" role="tabpanel" id="p-mixed" aria-labelledby="t-mixed" hidden>
-            <h3>Mixed texts</h3>
-            <p>Long texts are checked in chunks. Partly AI essays get a Mixed label, with the AI passages highlighted. (Being retrained for the newest models.)</p>
+          <div class="feature">
+            <dt><span class="feature__n">04</span>You decide what it means</dt>
+            <dd>The result informs your judgement; it never replaces it. You know your students best.</dd>
           </div>
-          <div class="panel" role="tabpanel" id="p-why" aria-labelledby="t-why" hidden>
-            <h3>Reasons you can read</h3>
-            <p>Every verdict comes with plain-language reasons and warnings.</p>
-          </div>
-        </div>
+        </dl>
       </div>
     </section>
 
     <!-- Why -->
-    <section class="section section--tint" id="why" aria-labelledby="why-title">
+    <section class="section" id="why" aria-labelledby="why-title">
       <div class="wrap">
         <p class="eyebrow" data-reveal>Why Skolfie</p>
-        <h2 id="why-title" data-reveal>Evidence, not accusations.</h2>
+        <h2 id="why-title" data-reveal><span class="soft">Evidence,</span> not accusations.</h2>
         <div class="grid grid--4">
           <article class="card" data-reveal>
-            <div class="icon icon--blue" aria-hidden="true">
+            <div class="icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M4 12h16M4 6h16M4 18h10"/></svg>
             </div>
             <h3>Explains itself</h3>
             <p>Shows which passages and traits drove the result.</p>
           </article>
           <article class="card" data-reveal>
-            <div class="icon icon--pink" aria-hidden="true">
+            <div class="icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/></svg>
             </div>
             <h3>Careful by default</h3>
             <p>Tuned to rarely flag honest work. Warns when a text is too short to judge.</p>
           </article>
           <article class="card" data-reveal>
-            <div class="icon icon--blue" aria-hidden="true">
+            <div class="icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>
             </div>
             <h3>Keeps up with new AI</h3>
             <p>Trained on essays from the newest models, tested on unseen ones.</p>
           </article>
           <article class="card" data-reveal>
-            <div class="icon icon--pink" aria-hidden="true">
+            <div class="icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
             </div>
             <h3>Private</h3>
@@ -306,7 +296,7 @@
     <section class="section" id="who" aria-labelledby="who-title">
       <div class="wrap">
         <p class="eyebrow" data-reveal>Who it's for</p>
-        <h2 id="who-title" data-reveal>One checker. Every classroom.</h2>
+        <h2 id="who-title" data-reveal><span class="soft">One checker.</span> Every classroom.</h2>
         <div class="grid grid--3">
           <article class="who who--photo" data-reveal style="--photo:url(assets/photos/aerial-harbour.jpg)">
             <div class="who__glass">
@@ -331,15 +321,14 @@
     </section>
 
     <!-- Responsible use -->
-    <section class="section section--tint" id="responsible" aria-labelledby="resp-title">
+    <section class="section" id="responsible" aria-labelledby="resp-title">
       <div class="wrap narrow">
         <p class="eyebrow" data-reveal>Responsible use</p>
-        <h2 id="resp-title" data-reveal>A starting point for a conversation.</h2>
+        <h2 id="resp-title" data-reveal><span class="soft">A starting point</span> for a conversation.</h2>
         <p class="sub" data-reveal>No AI detector is proof.</p>
         <ul class="list">
           <li data-reveal><strong>Use it alongside what you know.</strong></li>
           <li data-reveal><strong>Longer is better.</strong> Under 150 words: warning. Under 30: no verdict.</li>
-          <li data-reveal><strong>English learners are flagged more often.</strong> An earlier version wrongly flagged about 1 in 4 essays by English learners (TOEFL essays). We haven't re-measured this on the current model yet, so an AI verdict on such an essay always comes with a warning. Take extra care.</li>
           <li data-reveal><strong>English only, for now.</strong></li>
         </ul>
       </div>
@@ -348,8 +337,8 @@
     <!-- Privacy & data (DRAFT: wording not final, check with a lawyer before launch) -->
     <section class="section" id="privacy" aria-labelledby="privacy-title">
       <div class="wrap narrow">
-        <p class="eyebrow" data-reveal>Privacy &amp; data <span class="draft-tag">Draft</span></p>
-        <h2 id="privacy-title" data-reveal>Student texts stay private.</h2>
+        <p class="eyebrow" data-reveal>Privacy &amp; data</p>
+        <h2 id="privacy-title" data-reveal><span class="soft">Student texts</span> stay private.</h2>
         <p class="sub" data-reveal>Built with GDPR in mind.</p>
         <ul class="list">
           <li data-reveal><strong>No third-party AI.</strong> Essays are checked by Skolfie's own models, not by ChatGPT, Gemini, Claude or any other AI service.</li>
@@ -367,7 +356,7 @@
         <p class="sub js-try-note">Paste a text. See the verdict and why.</p>
         <div class="cta cta--center">
           <a class="btn btn--primary js-app js-app-strict" href="#try">Open the checker</a>
-          <a class="btn btn--ghost js-contact" href="#try">Access for schools</a>
+          <a class="btn btn--ghost js-contact" href="#try">Request access</a>
         </div>
       </div>
     </section>
@@ -376,15 +365,16 @@
   <footer class="footer">
     <div class="wrap footer__inner">
       <div>
-        <a class="brand" href="#top" aria-label="Skolfie home"><img class="logo" src="assets/logo.svg" alt="Skolfie" width="113" height="26"></a>
+        <a class="brand" href="#top" aria-label="Skolfie home"><img class="logo" src="assets/logo.svg" alt="Skolfie" width="125" height="29"></a>
         <p class="footer__tag">AI-text checker for teachers.</p>
+        <a class="btn btn--primary btn--small footer__cta js-app" href="#try" data-live-label="Open the checker">Request access</a>
       </div>
       <div class="footer__cols">
         <div>
           <p class="footer__head">Product</p>
           <a href="#how">How it works</a>
           <a href="#why">Why Skolfie</a>
-          <a class="js-app" href="#try">Open the checker</a>
+          <a class="js-app" href="#try" data-live-label="Open the checker">Request access</a>
         </div>
         <div>
           <p class="footer__head">Use it well</p>
