@@ -372,12 +372,8 @@ mark {
 .foot__in a:hover { text-decoration: underline; }
 .foot__in p { color: var(--zinc); max-width: 30ch; }
 @media (max-width: 760px) { .foot__in { grid-template-columns: 1fr 1fr; } .foot__in > div:first-child { grid-column: span 2; } }
-.giant {
-  font: 500 clamp(84px, 22vw, 330px)/.86 var(--serif); letter-spacing: -.06em;
-  margin: 28px auto 0; padding: 0 clamp(8px, 2vw, 24px); max-width: 1440px;
-  white-space: nowrap; overflow: hidden; text-align: center; user-select: none;
-  font-variant-ligatures: none; padding-bottom: .04em;
-}
+.giant { margin: 40px auto 0; padding: 0 clamp(8px, 2vw, 24px) 8px; max-width: 1440px; user-select: none; }
+.giant img { display: block; width: clamp(240px, 56vw, 820px); height: auto; margin: 0 auto; }
 .legal { max-width: 1440px; margin: 0 auto; padding: 18px var(--gutter) 26px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font-size: 13.5px; color: var(--zinc); border-top: 1px solid var(--line); }
 
 /* ---------- motion ---------- */
