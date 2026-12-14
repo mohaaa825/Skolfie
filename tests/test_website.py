@@ -60,6 +60,7 @@ def test_links_and_anchors_resolve(name):
         if href.startswith(("http", "mailto:")) or href == "#":
             continue
         path, _, frag = href.partition("#")
+        path = path.split("?", 1)[0]
         target = path or name
         assert (SITE / target).is_file(), href
         if frag:
@@ -73,7 +74,7 @@ def test_local_assets_only(name):
     c = _page(name)
     for src in c.srcs:
         assert not src.startswith(("http", "//")), f"external resource {src}"
-        assert (SITE / src).is_file(), src
+        assert (SITE / src.split("?", 1)[0]).is_file(), src
     assert not [h for h in c.hrefs if h.startswith("http")], "no third-party links or fonts"
     assert not c.imgs_without_alt
 
@@ -129,7 +130,7 @@ def test_nav_and_footer_use_skolfie_logo(name):
     nav = html_text.split('<header class="nav"', 1)[1].split("</header>", 1)[0]
     footer = html_text.split("<footer", 1)[1]
     for part in (nav, footer):
-        assert 'src="assets/logo.svg"' in part and 'alt="Skolfie"' in part
+        assert 'src="assets/logo.svg?v=' in part and 'alt="Skolfie"' in part
 
 
 def test_no_accuracy_percentages_on_the_site():
