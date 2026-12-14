@@ -30,8 +30,11 @@ for highlights and the main control. Results are shown in four states, in
 ink, never as a percentage. Fonts are self-hosted under the SIL Open Font
 License (`assets/fonts/`).
 
-`assets/logo.svg` is the outlined Playfair wordmark, `assets/icon.svg` and
-`assets/mark.svg` the pen-ring mark.
+`assets/logo.svg` is the outlined Playfair wordmark (blue i dot and f drop).
+The short logo is the wordmark's S turned 90° clockwise: `assets/icon.svg`
+(tab icon, white in dark mode), `favicon.ico`, `assets/apple-touch-icon.png`
+and `assets/mark.svg` (square, ink). Pages link our own files with
+`?v=<hash>` so browsers pick up a changed file at once.
 
 The film clips in `assets/video/` (12-second loops, WebM first, MP4 fallback)
 are generated stand-ins; `assets/photos/` holds their first frames as
