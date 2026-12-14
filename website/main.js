@@ -179,6 +179,187 @@
   }
   sync();
 
+  // ---------- Home: demo checker ----------
+  var motionOK = !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, motionOK ? ms : 0); }); }
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function words(t) { var m = String(t).trim().match(/\S+/g); return m ? m.length : 0; }
+
+  var ck = document.getElementById("checker");
+  var dataEl = document.getElementById("ck-samples");
+  if (ck && dataEl) {
+    var S = JSON.parse(dataEl.textContent);
+    var ta = document.getElementById("ck-text");
+    var goBtn = document.getElementById("ck-go");
+    var reset = document.getElementById("ck-reset");
+    var inputBox = ck.querySelector(".checker__input");
+    var result = ck.querySelector(".checker__result");
+    var docMeta = ck.querySelector(".checker__doc small");
+    var docText = ck.querySelector(".checker__text");
+    var docBox = ck.querySelector(".checker__doc");
+    var side = ck.querySelector(".checker__side");
+    var count = ck.querySelector(".checker__count");
+    var current = null; // sample key, or null for the visitor's own text
+    var plain = function (html) { var d = el("div", null, html); return d.textContent; };
+    var sampleText = function (k) { return S[k].paras.map(plain).join("\n\n"); };
+    var updateCount = function () {
+      var n = words(ta.value);
+      count.textContent = n + (n === 1 ? " word" : " words") + (n > 0 && n < 30 ? " · at least 30 needed" : n >= 30 && n < 150 ? " · under 150: comes with a warning" : "");
+    };
+    ta.addEventListener("input", function () { current = null; updateCount(); });
+    ck.querySelectorAll(".ex").forEach(function (b) {
+      b.addEventListener("click", function () {
+        current = b.getAttribute("data-sample");
+        ta.value = sampleText(current);
+        updateCount();
+        count.textContent = "Excerpt of a made-up text";
+        run();
+      });
+    });
+    var busy = false;
+    function showInput() {
+      ck.setAttribute("data-state", "input");
+      result.hidden = true; inputBox.hidden = false; reset.hidden = true; goBtn.parentNode.hidden = false;
+      ta.focus();
+    }
+    reset.addEventListener("click", function () { ta.value = ""; current = null; updateCount(); showInput(); });
+    goBtn.addEventListener("click", function () {
+      if (!ta.value.trim()) { ta.focus(); count.textContent = "Paste a text or pick an example first."; return; }
+      if (current && ta.value !== sampleText(current)) current = null;
+      run();
+    });
+
+    function run() {
+      if (busy) return;
+      busy = true;
+      var k = current;
+      ck.setAttribute("data-state", "reading");
+      inputBox.hidden = true; result.hidden = false; goBtn.parentNode.hidden = true; reset.hidden = true;
+      docMeta.textContent = k ? S[k].meta : "Your text · " + words(ta.value) + " words";
+      docText.replaceChildren();
+      if (k) {
+        S[k].paras.forEach(function (p) { docText.appendChild(el("p", null, p.replace(/<mark>/g, '<mark class="mk">'))); });
+      } else {
+        ta.value.split(/\n\s*\n/).forEach(function (p) { if (p.trim()) { var e = el("p"); e.textContent = p.trim(); docText.appendChild(e); } });
+      }
+      docBox.scrollTop = 0;
+      side.innerHTML = '<h3>Reading…</h3><span class="skel"></span><span class="skel s"></span><span class="skel"></span><span class="skel s"></span>';
+      docBox.classList.add("is-reading");
+      wait(1500).then(function () {
+        docBox.classList.remove("is-reading");
+        var marks = docText.querySelectorAll("mark.mk");
+        var chain = Promise.resolve();
+        marks.forEach(function (m) { chain = chain.then(function () { m.classList.add("on"); return wait(320); }); });
+        return chain;
+      }).then(function () {
+        side.replaceChildren();
+        if (k) {
+          side.appendChild(el("h3", "rise", "Skolfie’s reading"));
+          var c = el("div", "pop", S[k].chip); side.appendChild(c.firstChild); 
+          side.lastChild.classList.add("pop");
+          S[k].reasons.forEach(function (r, i) {
+            var d = el("div", "rs rise", "<b></b>"); d.firstChild.textContent = r[0]; d.appendChild(document.createTextNode(r[1]));
+            d.style.animationDelay = (motionOK ? 0.15 * (i + 1) : 0) + "s"; side.appendChild(d);
+          });
+          var nx = el("div", "rs rise", "<b>Next step</b>"); nx.appendChild(document.createTextNode(S[k].next));
+          nx.style.animationDelay = (motionOK ? 0.15 * (S[k].reasons.length + 1) : 0) + "s"; side.appendChild(nx);
+        } else {
+          side.appendChild(el("h3", "rise", "Demo only"));
+          side.appendChild(el("p", "rise", "This page can’t read your own text yet. It shows made-up examples, and the live checker opens for pilot schools first."));
+          var a = el("a", "pill small rise", "Join the pilot"); a.href = "contact.html"; side.appendChild(a);
+        }
+        ck.setAttribute("data-state", "done");
+        reset.hidden = false;
+        busy = false;
+      });
+    }
+    updateCount();
+  }
+
+  // ---------- Home: fold-out explainer ----------
+  var fold = document.querySelector(".fold");
+  if (fold) {
+    var panes = Array.prototype.slice.call(fold.querySelectorAll(".fold__p"));
+    var openPane = function (i, focus) {
+      panes.forEach(function (p) {
+        var on = p.getAttribute("data-i") === String(i);
+        p.classList.toggle("is-open", on);
+        p.querySelector(".fold__tab").setAttribute("aria-expanded", String(on));
+        p.querySelector(".fold__c").hidden = !on;
+        if (on && focus) { var h = p.querySelector(".fold__text h3"); h.tabIndex = -1; h.focus(); }
+      });
+      clips = Array.prototype.slice.call(document.querySelectorAll("video.bg, .film video"));
+      sync();
+    };
+    panes.forEach(function (p) {
+      p.querySelector(".fold__tab").addEventListener("click", function () { openPane(p.getAttribute("data-i"), true); });
+      var n = p.querySelector(".fold__next");
+      if (n) n.addEventListener("click", function () { openPane(n.getAttribute("data-next"), true); });
+    });
+  }
+
+  // ---------- Home: animate cards as they come into view ----------
+  var anims = document.querySelectorAll(".anim");
+  if ("IntersectionObserver" in window && motionOK) {
+    var aio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); aio.unobserve(en.target); } });
+    }, { rootMargin: "0px 0px -12% 0px" });
+    anims.forEach(function (a, i) { a.style.transitionDelay = ""; aio.observe(a); });
+  } else {
+    anims.forEach(function (a) { a.classList.add("in"); });
+  }
+
+  // ---------- Home: step-by-step demo that plays itself ----------
+  var stepper = document.getElementById("stepper");
+  if (stepper) {
+    var app = stepper.querySelector(".mini--app");
+    var stepItems = Array.prototype.slice.call(stepper.querySelectorAll(".step"));
+    var typeEl = stepper.querySelector(".type");
+    var full = typeEl.textContent;
+    var countEl = stepper.querySelector(".count");
+    var STEP_MS = 5200, timer = null, typer = null, counter = null, playing = false, now = 1;
+    stepper.style.setProperty("--step-ms", STEP_MS + "ms");
+    function show(n) {
+      now = n;
+      app.setAttribute("data-step", String(n));
+      stepItems.forEach(function (li, i) {
+        var on = i + 1 === n;
+        li.classList.toggle("is-on", on);
+        li.querySelector("button").setAttribute("aria-expanded", String(on));
+        var bar = li.querySelector(".step__bar i"); if (bar) { bar.style.animation = "none"; void bar.offsetWidth; bar.style.animation = ""; }
+      });
+      clearInterval(typer); clearInterval(counter);
+      if (n === 1 && motionOK) {
+        var i = 0; typeEl.textContent = "";
+        typer = setInterval(function () { i += 2; typeEl.textContent = full.slice(0, i); if (i >= full.length) clearInterval(typer); }, 35);
+      } else { typeEl.textContent = full; }
+      if (n === 2) {
+        var c = 1; countEl.textContent = "1";
+        counter = setInterval(function () { c = Math.min(5, c + 1); countEl.textContent = String(c); if (c === 5) clearInterval(counter); }, motionOK ? 650 : 1);
+      }
+    }
+    function schedule() {
+      clearTimeout(timer);
+      if (playing) timer = setTimeout(function () { show(now % 4 + 1); schedule(); }, STEP_MS);
+    }
+    stepItems.forEach(function (li, i) {
+      li.querySelector("button").addEventListener("click", function () {
+        playing = false; stepper.classList.remove("is-playing"); clearTimeout(timer); show(i + 1);
+      });
+    });
+    if ("IntersectionObserver" in window && motionOK) {
+      var sio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting && !stepper.dataset.touched) { playing = true; stepper.classList.add("is-playing"); show(now); schedule(); }
+          else if (!en.isIntersecting) { playing = false; stepper.classList.remove("is-playing"); clearTimeout(timer); }
+        });
+      }, { threshold: .35 });
+      sio.observe(stepper);
+      stepper.addEventListener("click", function () { stepper.dataset.touched = "1"; });
+    }
+    show(1);
+  }
+
   // Pilot form: nothing is sent to a server. It opens an email to Skolfie,
   // or, before an address is set in config.js, shows the text to copy.
   var form = document.getElementById("pilot-form");
