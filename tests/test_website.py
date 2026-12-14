@@ -6,7 +6,10 @@ import re
 from html.parser import HTMLParser
 from pathlib import Path
 
+import pytest
+
 SITE = Path(__file__).resolve().parents[1] / "website"
+PAGES = ("index.html", "how-it-works.html", "schools.html", "privacy.html", "contact.html")
 
 
 class _Collector(HTMLParser):
@@ -16,6 +19,7 @@ class _Collector(HTMLParser):
         self.hrefs: list[str] = []
         self.srcs: list[str] = []
         self.controls: list[str] = []
+        self.imgs_without_alt: list[str] = []
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -27,75 +31,96 @@ class _Collector(HTMLParser):
             self.hrefs.append(a["href"])
         if tag in ("script", "img") and a.get("src"):
             self.srcs.append(a["src"])
+        if tag == "img" and "alt" not in a:
+            self.imgs_without_alt.append(a.get("src", ""))
 
 
-def _page() -> _Collector:
+def _read(name: str) -> str:
+    return (SITE / name).read_text(encoding="utf-8")
+
+
+def _page(name: str) -> _Collector:
     c = _Collector()
-    c.feed((SITE / "index.html").read_text(encoding="utf-8"))
+    c.feed(_read(name))
     return c
 
 
 def test_files_exist():
-    names = (
-        "index.html", "styles.css", "main.js", "config.js", "assets/logo.svg", "assets/icon.svg",
-    )
+    names = PAGES + ("styles.css", "main.js", "config.js", "assets/logo.svg", "assets/icon.svg")
     for name in names:
         assert (SITE / name).is_file(), name
 
 
-def test_in_page_anchors_resolve():
-    c = _page()
+@pytest.mark.parametrize("name", PAGES)
+def test_links_and_anchors_resolve(name):
+    c = _page(name)
     for href in c.hrefs:
-        if href.startswith("#") and len(href) > 1:
-            assert href[1:] in c.ids, href
+        if href.startswith(("http", "mailto:")) or href == "#":
+            continue
+        path, _, frag = href.partition("#")
+        target = path or name
+        assert (SITE / target).is_file(), href
+        if frag:
+            assert frag in _page(target).ids, href
     for target in c.controls:
         assert target in c.ids, target
 
 
-def test_local_assets_exist_and_no_third_party_scripts():
-    c = _page()
-    for ref in c.srcs + [h for h in c.hrefs if not h.startswith(("#", "http", "mailto:"))]:
-        assert (SITE / ref).is_file(), ref
+@pytest.mark.parametrize("name", PAGES)
+def test_local_assets_only(name):
+    c = _page(name)
     for src in c.srcs:
-        assert not src.startswith("http"), f"external script {src}"
-    external = [h for h in c.hrefs if h.startswith("http")]
-    assert all(h.startswith("https://fonts.g") for h in external), external
+        assert not src.startswith(("http", "//")), f"external resource {src}"
+        assert (SITE / src).is_file(), src
+    assert not [h for h in c.hrefs if h.startswith("http")], "no third-party links or fonts"
+    assert not c.imgs_without_alt
+
+
+def test_fonts_are_self_hosted():
+    css = _read("styles.css")
+    fonts = re.findall(r"url\((assets/fonts/[^)]+)\)", css)
+    assert len(fonts) >= 3
+    for ref in fonts:
+        assert (SITE / ref).is_file(), ref
+    assert "fonts.googleapis" not in css
 
 
 def test_config_ships_without_links_or_secrets():
-    cfg = (SITE / "config.js").read_text(encoding="utf-8")
+    cfg = _read("config.js")
     assert re.search(r'appUrl:\s*""', cfg)
     assert re.search(r'contactEmail:\s*""', cfg)
-    assert "gradio.live" not in cfg
+    assert "gradio.live" not in cfg.split("window.SKOLFIE_CONFIG", 1)[1]
 
 
-def test_palette_has_blue_and_pink():
-    css = (SITE / "styles.css").read_text(encoding="utf-8").lower()
-    assert "#7cc4f2" in css  # baby blue, same as the app
-    assert "--pink-300" in css
+def test_brand_tokens():
+    css = _read("styles.css").lower()
+    assert "#ffd50b" in css  # the one yellow
+    assert "playfair display" in css and "inter tight" in css
 
 
-def test_background_photos_referenced_in_css_and_html_exist():
-    css = (SITE / "styles.css").read_text(encoding="utf-8")
-    html_text = (SITE / "index.html").read_text(encoding="utf-8")
-    refs = set(re.findall(r"url\((assets/[^)]+)\)", css + html_text))
-    assert refs, "expected background photos"
+def test_photos_exist_and_are_light():
+    refs = set()
+    for name in PAGES:
+        refs |= {s for s in _page(name).srcs if s.startswith("assets/photos/")}
+    assert refs, "expected photos"
     for ref in refs:
-        path = SITE / ref
-        assert path.is_file(), ref
-        assert path.stat().st_size < 400_000, f"{ref} is too heavy for a background"
+        assert (SITE / ref).stat().st_size < 400_000, f"{ref} is too heavy"
 
 
 def test_motion_respects_reduced_motion():
-    css = (SITE / "styles.css").read_text(encoding="utf-8")
-    html_text = (SITE / "index.html").read_text(encoding="utf-8")
-    assert "prefers-reduced-motion: reduce" in css
-    assert "prefers-reduced-motion: reduce" in html_text
+    assert "prefers-reduced-motion: reduce" in _read("styles.css")
 
 
-def test_nav_and_footer_use_skolfie_logo():
-    html_text = (SITE / "index.html").read_text(encoding="utf-8")
+@pytest.mark.parametrize("name", PAGES)
+def test_nav_and_footer_use_skolfie_logo(name):
+    html_text = _read(name)
     nav = html_text.split('<header class="nav"', 1)[1].split("</header>", 1)[0]
-    footer = html_text.split('<footer', 1)[1]
+    footer = html_text.split("<footer", 1)[1]
     for part in (nav, footer):
         assert 'src="assets/logo.svg"' in part and 'alt="Skolfie"' in part
+
+
+def test_no_accuracy_percentages_on_the_site():
+    for name in PAGES:
+        text = re.sub(r"<[^>]+>", " ", _read(name))
+        assert not re.search(r"\d+(\.\d+)?\s?%", text), name

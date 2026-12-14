@@ -1,402 +1,111 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Skolfie · AI-text checker for teachers</title>
-  <meta name="description" content="Skolfie helps teachers see whether a student text looks human-written, AI-generated or mixed, with clear reasons for every verdict.">
-  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script>
-    // Turn on animations only when the viewer allows motion; fall back to a static page if main.js never loads.
-    (function (d) {
-      try {
-        if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        d.documentElement.classList.add("motion");
-        setTimeout(function () { if (!window.__skolfieReady) d.documentElement.classList.remove("motion"); }, 2500);
-      } catch (e) {}
-    })(document);
-  </script>
-  <script src="config.js"></script>
-  <script src="main.js" defer></script>
-  <script src="demo.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skolfie · A second reading for every essay</title>
+<meta name="description" content="Skolfie reads a student text alongside you, marks the passages that read like AI writing, explains why, and says when it cannot tell. Test version, English texts.">
+<meta property="og:title" content="Skolfie · A second reading for every essay">
+<meta property="og:description" content="Skolfie reads a student text alongside you, marks the passages that read like AI writing, explains why, and says when it cannot tell. Test version, English texts.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FDFCFC">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/playfair-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script src="config.js" defer></script>
+<script src="main.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-
-  <header class="nav" id="top">
-    <div class="wrap nav__inner">
-      <a class="brand" href="#top" aria-label="Skolfie home">
-        <img class="logo" src="assets/logo.svg" alt="Skolfie" width="104" height="26">
-      </a>
-      <button class="nav__toggle" aria-expanded="false" aria-controls="nav-links">
-        <span class="sr">Menu</span><span class="bars" aria-hidden="true"></span>
-      </button>
-      <nav id="nav-links" class="nav__links" aria-label="Main">
-        <a href="#how">How it works</a>
-        <a href="#why">Why Skolfie</a>
-        <a href="#who">Who it's for</a>
-        <a href="#responsible">Responsible use</a>
-        <a class="btn btn--pill btn--small js-app" href="#try">Open the checker</a>
-      </nav>
-    </div>
-  </header>
-
-  <main id="main">
-    <!-- Hero -->
-    <section class="hero">
-      <div class="hero__photo" aria-hidden="true"><div class="hero__img"></div></div>
-      <div class="hero__fade" aria-hidden="true"></div>
-      <div class="wrap hero__inner">
-        <h1 class="js-words">Know when an essay was written by&nbsp;AI.</h1>
-        <div class="cta" data-reveal>
-          <a class="btn btn--primary js-app" href="#try">Check a text</a>
-          <a class="btn btn--ghost" href="#how">See how it works <span aria-hidden="true">→</span></a>
-        </div>
-      </div>
-
-      <!-- Product demo: live UI animation, driven by demo.js -->
-      <div class="wrap">
-        <figure class="mock demo" data-reveal aria-labelledby="demo-title">
-          <div class="mock__bar">
-            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-            <span class="mock__tab" id="demo-title">How Skolfie works · 50-second demo</span>
-          </div>
-
-          <div class="demo__stage js-demo-stage" aria-hidden="true">
-            <!-- 1. Intro -->
-            <div class="scene scene--intro" data-scene="intro">
-              <p class="demo__serif">Is this essay really&nbsp;theirs?</p>
-            </div>
-
-            <!-- 2-7. The app -->
-            <div class="scene scene--app" data-scene="app" data-view="compose">
-              <aside class="app__side">
-                <p class="mock__label">Class 9B · English</p>
-                <ul>
-                  <li class="is-active">Maya L. · Climate essay</li>
-                  <li>Omar K. · Gatsby</li>
-                  <li>Ella S. · Lab report</li>
-                  <li>Noah B. · Social media</li>
-                  <li>Sara A. · School uniforms</li>
-                </ul>
-              </aside>
-              <div class="app__main">
-                <div class="app__top">
-                  <div class="seg">
-                    <span class="seg__btn js-seg-one is-on">One essay</span>
-                    <span class="seg__btn js-seg-folder">Class folder</span>
-                  </div>
-                </div>
-
-                <!-- Compose -->
-                <div class="view view--compose">
-                  <p class="app__title">Check an essay</p>
-                  <div class="composer js-composer">
-                    <p class="composer__ph">Paste a student's essay here…</p>
-                    <div class="composer__text">
-                      <p class="composer__meta">Maya L. · Climate essay · 412 words</p>
-                      <p>Last summer our town had the hottest week anyone could remember, and my grandma had to stay inside with the curtains shut. Climate change represents one of the most pressing challenges of our time, with far-reaching implications for ecosystems, economies and communities worldwide…</p>
-                    </div>
-                    <div class="composer__row">
-                                            <span class="pill pill--primary js-check">Check text</span>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Result -->
-                <div class="view view--result">
-                  <div class="result js-result">
-                    <div class="verdict">
-                      <div>
-                        <p class="mock__label">Verdict</p>
-                        <p class="verdict__value">Mixed</p>
-                        <p class="verdict__sub">Parts look AI-generated</p>
-                      </div>
-                      <div class="meter"><div class="meter__fill" style="--w:64%"></div></div>
-                      <p class="verdict__pct"><span class="js-pct">64</span>% AI likelihood</p>
-                    </div>
-                    <p class="mock__text">
-                      Last summer our town had the hottest week anyone could remember, and my grandma had to stay inside with the curtains shut.
-                      <mark class="js-mark">Climate change represents one of the most pressing challenges of our time, with far-reaching implications for ecosystems, economies and communities worldwide.</mark>
-                      I think people my age notice it more than adults think we do.
-                      <mark>Furthermore, addressing this multifaceted issue requires a comprehensive approach that balances innovation with sustainability.</mark>
-                    </p>
-                    <p class="tip">Reads like AI: very even rhythm, stock phrases</p>
-                    <p class="soon">Highlights: coming soon</p>
-                    <ul class="reasons js-reasons">
-                      <li><span class="chip chip--pink">Highlighted</span> Two passages read like AI text: very even sentence length, stock phrases.</li>
-                      <li><span class="chip chip--blue">Personal</span> The rest has personal detail and a varied rhythm, typical of student writing.</li>
-                    </ul>
-                    <div class="warn js-warn">
-                      <span class="warn__icon">!</span>
-                      <p><strong>Take extra care.</strong> Essays by English learners are flagged more often. Talk to the student and look at other evidence before acting.</p>
-                    </div>
-                  </div>
-                  <div class="scan"><span></span></div>
-                </div>
-
-                <!-- Class folder -->
-                <div class="view view--folder">
-                  <div class="folder__head">
-                    <p class="app__title">Class 9B · 28 essays</p>
-                    <p class="folder__count"><span class="js-count">0</span> of 28 checked</p>
-                  </div>
-                  <ul class="rows">
-                    <li><span>Maya L.</span><span class="rows__t">Climate essay</span><span class="tag tag--mixed">Mixed</span></li>
-                    <li><span>Omar K.</span><span class="rows__t">The Great Gatsby</span><span class="tag tag--human">Human</span></li>
-                    <li><span>Ella S.</span><span class="rows__t">Lab report</span><span class="tag tag--human">Human</span></li>
-                    <li><span>Noah B.</span><span class="rows__t">Social media</span><span class="tag tag--ai">AI</span></li>
-                    <li><span>Sara A.</span><span class="rows__t">School uniforms</span><span class="tag tag--unsure">Too short</span></li>
-                    <li><span>Liam P.</span><span class="rows__t">Book review</span><span class="tag tag--human">Human</span></li>
-                  </ul>
-                  <p class="rows__more">+ 22 more</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- 8. Accuracy -->
-            <div class="scene scene--card" data-scene="stat">
-              <div class="card-big">
-                <p class="card-big__value">Careful</p>
-                <p class="card-big__label">Built to rarely flag honest work. New test results, with error margins, are coming.</p>
-              </div>
-            </div>
-
-            <!-- 9. Privacy -->
-            <div class="scene scene--card" data-scene="privacy">
-              <div class="card-big card-big--list">
-                <p class="card-big__head">Never sent to third-party AI</p>
-                <ul class="ticks">
-                  <li>Checked by Skolfie's own models</li>
-                  <li>Never sent to ChatGPT or other AI services</li>
-                  <li>Moving to servers in the EU</li>
-                </ul>
-              </div>
-            </div>
-
-            <!-- 10. Fair use -->
-            <div class="scene scene--intro" data-scene="talk">
-              <p class="demo__serif">A reason to talk.<br>Not proof.</p>
-              <p class="demo__small">English essays only, for now.</p>
-            </div>
-
-            <div class="cursor js-cursor"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.6L10 19z"/></svg></div>
-            <p class="caption js-caption"></p>
-
-            <div class="demo__end">
-              <div class="demo__endbtns">
-                <button type="button" class="btn btn--ghost js-replay">↺ Watch again</button>
-                <a class="btn btn--primary js-app" href="#try">Check a text</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="demo__controls">
-            <button type="button" class="demo__play js-play" aria-label="Play demo">
-              <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-              <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
-            </button>
-            <div class="demo__track js-track" role="group" aria-label="Chapters"></div>
-            <p class="demo__time js-time" aria-hidden="true">Intro · 0:00 / 0:50</p>
-          </div>
-
-          <!-- Same story as text, for screen readers and as the content of the demo. -->
-          <ol class="sr js-transcript"></ol>
-        </figure>
-        <p class="fine demo__note">Product demo with a made-up essay. Mixed highlights are being retrained for the newest AI models, EU hosting is being set up, and class-folder checks run in a notebook for now.</p>
-      </div>
-    </section>
-
-    <!-- Numbers -->
-    <section class="numbers" aria-labelledby="numbers-title">
-      <div class="wrap">
-        <h2 id="numbers-title" class="sr">Test results</h2>
-        <div class="numbers__grid">
-          <div class="stat" data-reveal><p class="stat__value">Re-testing</p><p class="stat__label">An independent review in Nov 2026 found our test set was easier than a real classroom, so we have taken our old numbers down.</p></div>
-          <div class="stat" data-reveal><p class="stat__value">Real essays</p><p class="stat__label">The new tests use real student writing, AI models from several companies, and essays typed in Word.</p></div>
-          <div class="stat" data-reveal><p class="stat__value">Error margins</p><p class="stat__label">We will publish detection and false-alarm rates with their error margins, including for English learners.</p></div>
-        </div>
-        <p class="fine">Until then, treat every verdict as a reason to talk with the student, not as proof (<a href="#responsible">responsible use</a>).</p>
-      </div>
-    </section>
-
-    <!-- How it works -->
-    <section class="section" id="how" aria-labelledby="how-title">
-      <div class="wrap">
-        <p class="eyebrow" data-reveal>How it works</p>
-        <h2 id="how-title" data-reveal>Several detectors. One clear answer.</h2>
-
-        <div class="chips" data-reveal role="tablist" aria-label="Parts of the detector">
-          <button role="tab" aria-selected="true" aria-controls="p-style" id="t-style">Writing style</button>
-          <button role="tab" aria-selected="false" aria-controls="p-lang" id="t-lang" tabindex="-1">Language model</button>
-          <button role="tab" aria-selected="false" aria-controls="p-pred" id="t-pred" tabindex="-1">Predictability</button>
-          <button role="tab" aria-selected="false" aria-controls="p-mixed" id="t-mixed" tabindex="-1">Mixed texts</button>
-          <button role="tab" aria-selected="false" aria-controls="p-why" id="t-why" tabindex="-1">Reasons</button>
-        </div>
-
-        <div class="panels">
-          <div class="panel" role="tabpanel" id="p-style" aria-labelledby="t-style">
-            <h3>Writing style</h3>
-            <p>About 130 style traits, including Burrows' Delta.</p>
-          </div>
-          <div class="panel" role="tabpanel" id="p-lang" aria-labelledby="t-lang" hidden>
-            <h3>Language model</h3>
-            <p>A DeBERTa model fine-tuned on human and AI texts, including fresh essays from current models.</p>
-          </div>
-          <div class="panel" role="tabpanel" id="p-pred" aria-labelledby="t-pred" hidden>
-            <h3>Predictability</h3>
-            <p>How predictable each word is to two open language models.</p>
-          </div>
-          <div class="panel" role="tabpanel" id="p-mixed" aria-labelledby="t-mixed" hidden>
-            <h3>Mixed texts</h3>
-            <p>Long texts are checked in chunks. Partly AI essays get a Mixed label, with the AI passages highlighted. (Being retrained for the newest models.)</p>
-          </div>
-          <div class="panel" role="tabpanel" id="p-why" aria-labelledby="t-why" hidden>
-            <h3>Reasons you can read</h3>
-            <p>Every verdict comes with plain-language reasons and warnings.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Why -->
-    <section class="section section--tint" id="why" aria-labelledby="why-title">
-      <div class="wrap">
-        <p class="eyebrow" data-reveal>Why Skolfie</p>
-        <h2 id="why-title" data-reveal>Evidence, not accusations.</h2>
-        <div class="grid grid--4">
-          <article class="card" data-reveal>
-            <div class="icon icon--blue" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M4 12h16M4 6h16M4 18h10"/></svg>
-            </div>
-            <h3>Explains itself</h3>
-            <p>Shows which passages and traits drove the result.</p>
-          </article>
-          <article class="card" data-reveal>
-            <div class="icon icon--pink" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/></svg>
-            </div>
-            <h3>Careful by default</h3>
-            <p>Tuned to rarely flag honest work. Warns when a text is too short to judge.</p>
-          </article>
-          <article class="card" data-reveal>
-            <div class="icon icon--blue" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>
-            </div>
-            <h3>Keeps up with new AI</h3>
-            <p>Trained on essays from the newest models, tested on unseen ones.</p>
-          </article>
-          <article class="card" data-reveal>
-            <div class="icon icon--pink" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-            </div>
-            <h3>Private</h3>
-            <p>No student text is sent to ChatGPT or other AI services.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Who -->
-    <section class="section" id="who" aria-labelledby="who-title">
-      <div class="wrap">
-        <p class="eyebrow" data-reveal>Who it's for</p>
-        <h2 id="who-title" data-reveal>One checker. Every classroom.</h2>
-        <div class="grid grid--3">
-          <article class="who who--photo" data-reveal style="--photo:url(assets/photos/aerial-harbour.jpg)">
-            <div class="who__glass">
-            <h3>Teachers</h3>
-            <p>Paste an essay, get a verdict with reasons.</p>
-            </div>
-          </article>
-          <article class="who who--photo" data-reveal style="--photo:url(assets/photos/aerial-square.jpg)">
-            <div class="who__glass">
-            <h3>Schools</h3>
-            <p>Check a whole folder of essays at once.</p>
-            </div>
-          </article>
-          <article class="who who--photo" data-reveal style="--photo:url(assets/photos/aerial-blossoms.jpg)">
-            <div class="who__glass">
-            <h3>Exam boards</h3>
-            <p>Screen coursework at scale.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Responsible use -->
-    <section class="section section--tint" id="responsible" aria-labelledby="resp-title">
-      <div class="wrap narrow">
-        <p class="eyebrow" data-reveal>Responsible use</p>
-        <h2 id="resp-title" data-reveal>A starting point for a conversation.</h2>
-        <p class="sub" data-reveal>No AI detector is proof.</p>
-        <ul class="list">
-          <li data-reveal><strong>Use it alongside what you know.</strong></li>
-          <li data-reveal><strong>Longer is better.</strong> Under 150 words: warning. Under 30: no verdict.</li>
-          <li data-reveal><strong>English learners are flagged more often.</strong> An earlier version wrongly flagged about 1 in 4 essays by English learners (TOEFL essays). We haven't re-measured this on the current model yet, so an AI verdict on such an essay always comes with a warning. Take extra care.</li>
-          <li data-reveal><strong>English only, for now.</strong></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Privacy & data (DRAFT: wording not final, check with a lawyer before launch) -->
-    <section class="section" id="privacy" aria-labelledby="privacy-title">
-      <div class="wrap narrow">
-        <p class="eyebrow" data-reveal>Privacy &amp; data <span class="draft-tag">Draft</span></p>
-        <h2 id="privacy-title" data-reveal>Student texts stay private.</h2>
-        <p class="sub" data-reveal>Built with GDPR in mind.</p>
-        <ul class="list">
-          <li data-reveal><strong>No third-party AI.</strong> Essays are checked by Skolfie's own models, not by ChatGPT, Gemini, Claude or any other AI service.</li>
-          <li data-reveal><strong>EU hosting before schools use it.</strong> Today's test version runs on Google Colab. Before any school uses Skolfie with real students, it moves to our own servers in the EU, so student texts don't leave Europe.</li>
-          <li data-reveal><strong>A data processing agreement with every school.</strong> We sign a DPA (personuppgiftsbiträdesavtal) with each school before it starts.</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Closing CTA -->
-    <section class="section closing" id="try" aria-labelledby="try-title">
-      <div class="closing__photo" aria-hidden="true"></div>
-      <div class="wrap narrow center closing__card" data-reveal>
-        <h2 id="try-title">Try Skolfie.</h2>
-        <p class="sub js-try-note">Paste a text. See the verdict and why.</p>
-        <div class="cta cta--center">
-          <a class="btn btn--primary js-app js-app-strict" href="#try">Open the checker</a>
-          <a class="btn btn--ghost js-contact" href="#try">Access for schools</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="wrap footer__inner">
-      <div>
-        <a class="brand" href="#top" aria-label="Skolfie home"><img class="logo" src="assets/logo.svg" alt="Skolfie" width="104" height="26"></a>
-        <p class="footer__tag">AI-text checker for teachers.</p>
-      </div>
-      <div class="footer__cols">
-        <div>
-          <p class="footer__head">Product</p>
-          <a href="#how">How it works</a>
-          <a href="#why">Why Skolfie</a>
-          <a class="js-app" href="#try">Open the checker</a>
-        </div>
-        <div>
-          <p class="footer__head">Use it well</p>
-          <a href="#responsible">Responsible use</a>
-          <a href="#who">Who it's for</a>
-          <a href="#privacy">Privacy &amp; data</a>
-        </div>
-      </div>
-    </div>
-    <div class="wrap footer__legal">
-      <p>© <span class="js-year">2026</span> Skolfie. A likelihood, not proof.</p>
-    </div>
-  </footer>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+<div class="nav__in">
+<a class="nav__logo" href="index.html"><img src="assets/logo.svg" alt="Skolfie" width="94" height="28"></a>
+<button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+<ul class="nav__links" id="nav-links">
+<li><a href="how-it-works.html">How it works</a></li>
+<li><a href="schools.html">For schools</a></li>
+<li><a href="privacy.html">Privacy</a></li>
+<li><a href="contact.html">Contact</a></li>
+<li><a class="pill line small js-app" href="contact.html" hidden>Open the checker</a></li>
+<li><a class="pill small" href="contact.html">Join the pilot</a></li>
+</ul>
+</div>
+</header>
+<main id="main">
+<section class="hero">
+<p class="kicker">Test version · English texts only for now</p>
+<h1>A second reading for every essay.</h1>
+<p class="sub">Skolfie reads a student text alongside you, marks the passages that read like AI writing, explains why in plain words, and says so when it cannot tell.</p>
+<div class="actions"><a class="pill" href="schools.html">Join the founding-school pilot</a><a class="pill line" href="#example">See an example</a></div>
+<div class="frame"><img class="bg" src="assets/photos/hero-summer.jpg" alt="" width="1600" height="942" fetchpriority="high"><div class="stage"><div class="win"><div class="win__bar" aria-hidden="true"><i></i><i></i><i></i><img src="assets/logo.svg" alt="" width="51" height="15"><span>Illustration</span></div><div class="win__cols"><div class="win__doc"><small>Climate essay · Year 9 · excerpt of 412 words · made-up sample</small><p>Last summer I noticed the heat myself. We swam in the lake in May, and my grandmother said that never happened when she was young. She grew up near Örebro and remembers snow in April.</p><p><mark>Climate change represents one of the most complex challenges of our time, affecting societies on multiple interconnected levels.</mark> Scientists agree that emissions have to come down, but I don't think most people at my school know what that means for them.</p><p><mark>In conclusion, it is crucial that we collectively take responsibility to ensure a sustainable future for generations to come.</mark></p></div><div class="win__side"><h3>Skolfie’s reading</h3><span class="state"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13Z" fill="currentColor"/></svg>Mixed patterns</span><div class="rs"><b>Paragraph 1</b>Personal detail and a varied rhythm.</div><div class="rs"><b>Marked passages</b>Very even sentence lengths and general phrases, such as “complex challenges” and “ensure a sustainable future”.</div><div class="rs next"><b>Next step</b>Ask the student how they wrote the marked passages. Not proof.</div></div></div></div></div></div>
+<p class="caption">Illustration with a made-up essay. Highlighted passages are being retrained for the newest AI models.</p>
+</section>
+<section class="row"><span class="lb">Why Skolfie</span><div>
+<h2>Teachers need reasons, not a red percentage.</h2>
+<p class="big">AI writing tools are part of students’ lives now. Most detectors answer with a single number and no explanation, and a number on its own can wrongly point at a student who did their own work.</p>
+<p class="big z">Skolfie is built the other way round. It shows its working, it is careful by default, and every result ends with a human next step: a conversation, not a verdict.</p>
+</div><span class="ix" aria-hidden="true">[01]</span></section>
+<section class="row"><span class="lb">Example</span><div>
+<h2>See how it reads.</h2>
+<p class="big z">Four made-up texts, four kinds of result. Pick one.</p>
+<div class="example mt" id="example">
+<div class="seg" role="tablist" aria-label="Example texts"><button type="button" role="tab" id="tab-climate" aria-controls="panel-climate" aria-selected="true" tabindex="0">Climate essay</button><button type="button" role="tab" id="tab-review" aria-controls="panel-review" aria-selected="false" tabindex="-1">Book review</button><button type="button" role="tab" id="tab-history" aria-controls="panel-history" aria-selected="false" tabindex="-1">History essay</button><button type="button" role="tab" id="tab-reflection" aria-controls="panel-reflection" aria-selected="false" tabindex="-1">Short reflection</button></div>
+<div role="tabpanel" id="panel-climate" aria-labelledby="tab-climate" class="stage-panel"><div class="win"><div class="win__bar" aria-hidden="true"><i></i><i></i><i></i><img src="assets/logo.svg" alt="" width="51" height="15"><span>Illustration</span></div><div class="win__cols"><div class="win__doc"><small>Climate essay · Year 9 · excerpt of 412 words · made-up sample</small><p>Last summer I noticed the heat myself. We swam in the lake in May, and my grandmother said that never happened when she was young. She grew up near Örebro and remembers snow in April.</p><p><mark>Climate change represents one of the most complex challenges of our time, affecting societies on multiple interconnected levels.</mark> Scientists agree that emissions have to come down, but I don't think most people at my school know what that means for them.</p><p><mark>In conclusion, it is crucial that we collectively take responsibility to ensure a sustainable future for generations to come.</mark></p></div><div class="win__side"><h3>Skolfie’s reading</h3><span class="state"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13Z" fill="currentColor"/></svg>Mixed patterns</span><div class="rs"><b>Paragraph 1</b>Personal detail and a varied rhythm.</div><div class="rs"><b>Marked passages</b>Very even sentence lengths and general phrases, such as “complex challenges” and “ensure a sustainable future”.</div><div class="rs next"><b>Next step</b>Ask the student how they wrote the marked passages. Not proof.</div></div></div></div></div><div role="tabpanel" id="panel-review" aria-labelledby="tab-review" class="stage-panel" hidden><div class="win"><div class="win__bar" aria-hidden="true"><i></i><i></i><i></i><img src="assets/logo.svg" alt="" width="51" height="15"><span>Illustration</span></div><div class="win__cols"><div class="win__doc"><small>Book review · Year 8 · excerpt of 356 words · made-up sample</small><p>I didn't want to read Of Mice and Men because it looked boring, and short books are usually the worst ones. Then George and Lennie got to the ranch and I couldn't stop. Curley is so annoying. I kept waiting for someone to tell him off.</p><p>The ending made me angry at first. Why did George have to do it? My mum said it was mercy, I'm still not sure I agree.</p></div><div class="win__side"><h3>Skolfie’s reading</h3><span class="state"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Mostly human-like patterns</span><div class="rs"><b>Rhythm</b>Sentence lengths vary a lot, from four words to thirty.</div><div class="rs"><b>Voice</b>Personal reactions, questions and everyday words throughout.</div><div class="rs next"><b>Next step</b>No action needed. Skolfie never confirms that a text is human.</div></div></div></div></div><div role="tabpanel" id="panel-history" aria-labelledby="tab-history" class="stage-panel" hidden><div class="win"><div class="win__bar" aria-hidden="true"><i></i><i></i><i></i><img src="assets/logo.svg" alt="" width="51" height="15"><span>Illustration</span></div><div class="win__cols"><div class="win__doc"><small>History essay · Upper secondary · excerpt of 640 words · made-up sample</small><p><mark>The Industrial Revolution marked a pivotal turning point in human history, fundamentally transforming the way societies lived and worked.</mark> <mark>Originating in Britain in the late eighteenth century, it was driven by a combination of technological innovation, natural resources and expanding markets.</mark></p><p><mark>Furthermore, the rapid growth of cities brought both opportunities and challenges, reshaping social structures in profound ways.</mark></p></div><div class="win__side"><h3>Skolfie’s reading</h3><span class="state dark"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="currentColor"/></svg>Patterns common in AI text</span><div class="rs"><b>Rhythm</b>Almost every sentence has the same length and shape.</div><div class="rs"><b>Wording</b>Many general phrases, such as “pivotal turning point” and “in profound ways”, and little personal voice.</div><div class="rs next"><b>Next step</b>Talk with the student about how the text was written. Not grounds for a grade or a sanction.</div></div></div></div></div><div role="tabpanel" id="panel-reflection" aria-labelledby="tab-reflection" class="stage-panel" hidden><div class="win"><div class="win__bar" aria-hidden="true"><i></i><i></i><i></i><img src="assets/logo.svg" alt="" width="51" height="15"><span>Illustration</span></div><div class="win__cols"><div class="win__doc"><small>Lab reflection · Year 7 · 24 words · made-up sample</small><p>We did the plant experiment today. Ours grew the most because it stood by the window. Next time I want to try less water.</p></div><div class="win__side"><h3>Skolfie’s reading</h3><span class="state dash"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2.5 2.5"/></svg>Not enough to say</span><div class="rs"><b>Length</b>24 words. Skolfie needs at least 30 words, and about 150 for a solid reading.</div><div class="rs next"><b>Next step</b>Read it yourself. Nothing is wrong with the text.</div></div></div></div></div>
+<p class="note">Made-up texts with an illustrated reading. The checker gives its own reasons for each text.</p>
+</div>
+</div><span class="ix" aria-hidden="true">[02]</span></section>
+<section class="row"><span class="lb">How it works</span><div>
+<h2>Paste. Read. Talk.</h2>
+<div class="steps mt">
+<div class="tile reveal"><span class="num">1</span><h3>Paste a text</h3><p class="z">An English essay or assignment. About 150 words or more gives a solid reading.</p></div>
+<div class="tile reveal"><span class="num">2</span><h3>Read the result</h3><p class="z">One of four plain-language results, with the passages and writing traits behind it.</p></div>
+<div class="tile reveal"><span class="num">3</span><h3>Talk with the student</h3><p class="z">Every result ends with a next step. A result is never grounds for a grade or a sanction on its own.</p></div>
+</div>
+<p class="mt"><a class="arrow" href="how-it-works.html">More on how it works</a></p>
+</div><span class="ix" aria-hidden="true">[03]</span></section>
+<section class="row"><span class="lb">Principles</span><div>
+<h2>Built to be careful.</h2>
+<div class="bento mt">
+<div class="tile reveal"><h3>It shows its working</h3><p class="z">Every result points to the passages and traits behind it.</p><div class="demo"><p class="paper">The book was good and I liked the ending. <mark>Moreover, it offers a profound exploration of identity and belonging.</mark></p></div></div>
+<div class="tile reveal"><h3>It says when it cannot tell</h3><p class="z">“Not enough to say” is a normal result, not an error.</p><div class="demo"><span class="state dash"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2.5 2.5"/></svg>Not enough to say</span></div></div>
+<div class="tile reveal"><h3>It warns where it is weaker</h3><p class="z">Short texts get a warning. Every AI or Mixed result also carries a warning about English learners.</p><div class="demo"><p class="paper" style="font-size:14.5px"><b style="font-weight:500">Take extra care.</b> Detectors flag essays by English learners more often. Look at other evidence and talk with the student first.</p></div></div>
+<div class="tile reveal"><h3>No outside AI services</h3><p class="z">Texts are read by models that run inside Skolfie and are not sent to ChatGPT, Gemini, Claude or other AI services.</p><div class="demo"><div class="ctrl"><div class="seg"><span class="on">Runs inside Skolfie</span><span>No outside AI</span></div><div class="go"><span>Read text</span></div></div></div></div>
+</div>
+</div><span class="ix" aria-hidden="true">[04]</span></section>
+<section class="row"><span class="lb">Limits</span><div>
+<h2>What Skolfie is not.</h2>
+<ul class="ledger mt">
+<li><b>Not proof.</b><span>No AI detector can prove how a text was written. Skolfie gives a basis for the conversation, next to what you already know about the student.</span></li>
+<li><b>Not a grading tool.</b><span>It says nothing about the quality of a text, and its result should never decide a grade on its own.</span></li>
+<li><b>Not finished.</b><span>This is a test version for English texts. In November 2026 an independent review found our test set easier than a real classroom, so we took our old accuracy numbers down. New results, with error margins, come before schools use it.</span></li>
+</ul>
+<p class="mt"><a class="arrow" href="how-it-works.html#testing">How we are testing</a></p>
+</div><span class="ix" aria-hidden="true">[05]</span></section>
+<section class="row"><span class="lb">Founding schools</span><div>
+<h2>Built together with the first schools.</h2>
+<p class="big z">We are looking for a small group of schools in Sweden to shape Skolfie with us: teachers who mark English texts, and leaders who care about doing this fairly.</p>
+<div class="film mt">
+<figure><img src="assets/photos/yard-june.jpg" alt="Blurred film photo of a sunny school yard" loading="lazy" width="1000" height="714"><figcaption>School yard, June</figcaption></figure>
+<figure><img src="assets/photos/classroom-morning.jpg" alt="Blurred film photo of a classroom in morning light" loading="lazy" width="1000" height="1167"><figcaption>Classroom, morning</figcaption></figure>
+<figure><img src="assets/photos/bike-stand-october.jpg" alt="Blurred film photo of autumn trees by a bike stand" loading="lazy" width="1000" height="1167"><figcaption>Bike stand, October</figcaption></figure>
+<figure><img src="assets/photos/way-home-january.jpg" alt="Blurred film photo of street lamps on a winter evening" loading="lazy" width="1000" height="1167"><figcaption>Way home, January</figcaption></figure>
+<figure><img src="assets/photos/marking-evening.jpg" alt="Blurred film photo of a desk lamp over papers" loading="lazy" width="1000" height="714"><figcaption>Marking, evening</figcaption></figure>
+</div>
+<p class="mt"><a class="arrow" href="schools.html">About the pilot</a></p>
+</div><span class="ix" aria-hidden="true">[06]</span></section>
+<section class="closing"><img class="bg" src="assets/photos/winter-evening.jpg" alt="" loading="lazy" width="1600" height="889"><div><h2>Read the next essay together.</h2><p>Tell us about your school. We reply in person.</p><a class="pill light" href="contact.html">Join the pilot</a></div></section>
+</main>
+<footer class="foot">
+<div class="foot__in">
+<div><img src="assets/logo.svg" alt="Skolfie" width="88" height="26"><p>A second reading for student texts. A basis for the conversation, not proof.</p></div>
+<div><b>Product</b><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="how-it-works.html#results">Result states</a></li><li><a href="how-it-works.html#limits">Limits</a></li><li><a href="how-it-works.html#testing">Testing</a></li></ul></div>
+<div><b>Schools</b><ul><li><a href="schools.html">Founding-school pilot</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+<div><b>Sweden</b><ul><li><span class="js-clock">--:--</span> local time</li><li>Test version</li><li>English texts only</li></ul></div>
+</div>
+<p class="giant" aria-hidden="true">Skolfie</p>
+<div class="legal"><span>© <span class="js-year">2026</span> Skolfie</span><span>Photos on this site are illustrations, not pictures of real pupils or schools.</span><span>Fonts: Playfair Display and Inter Tight, SIL Open Font License.</span></div>
+</footer>
 </body>
 </html>

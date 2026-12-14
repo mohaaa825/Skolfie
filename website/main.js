@@ -1,6 +1,9 @@
-// Skolfie website behaviour: menu, tabs, and the app link from config.js.
+// Skolfie website behaviour: menu, app link and email from config.js,
+// the example tabs, the pilot form, the Stockholm clock and gentle reveals.
 (function () {
   "use strict";
+  var doc = document.documentElement;
+  doc.classList.add("js");
   var cfg = window.SKOLFIE_CONFIG || {};
 
   function safeHttpUrl(value) {
@@ -13,184 +16,195 @@
     }
   }
 
-  // App link: every .js-app button opens the checker when a link is set.
+  // "Open the checker" buttons only show once config.js has an app link.
   var appUrl = safeHttpUrl(cfg.appUrl);
   document.querySelectorAll(".js-app").forEach(function (a) {
     if (appUrl) {
       a.href = appUrl;
       a.target = "_blank";
       a.rel = "noopener";
-    } else if (a.classList.contains("js-app-strict")) {
-      a.hidden = true;
-    }
-  });
-  var email = String(cfg.contactEmail || "").trim();
-  var hasEmail = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(email);
-  if (!appUrl) {
-    var note = document.querySelector(".js-try-note");
-    if (note) {
-      note.textContent = hasEmail
-        ? "The online checker isn't public yet. Ask for access and we'll send your school a link."
-        : "The online checker isn't public yet. It opens here soon.";
-    }
-  }
-
-  document.querySelectorAll(".js-contact").forEach(function (a) {
-    if (hasEmail) {
-      a.href = "mailto:" + email + "?subject=" + encodeURIComponent("Skolfie for our school");
+      a.hidden = false;
     } else {
       a.hidden = true;
     }
   });
 
-  var year = document.querySelector(".js-year");
-  if (year) year.textContent = String(new Date().getFullYear());
+  var email = String(cfg.contactEmail || "").trim();
+  var hasEmail = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(email);
+  document.querySelectorAll(".js-email").forEach(function (el) {
+    if (hasEmail) {
+      var a = document.createElement("a");
+      a.href = "mailto:" + email;
+      a.textContent = email;
+      el.replaceChildren(a);
+    }
+  });
 
-  // Sticky nav border once the page scrolls.
+  document.querySelectorAll(".js-year").forEach(function (el) {
+    el.textContent = String(new Date().getFullYear());
+  });
+
+  // Mark the current page in the menu.
+  var here = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+  document.querySelectorAll(".nav__links a:not(.pill)").forEach(function (a) {
+    if ((a.getAttribute("href") || "").toLowerCase() === here) a.setAttribute("aria-current", "page");
+  });
+
+  // Header border once the page scrolls.
   var nav = document.querySelector(".nav");
-  function onScroll() { nav.classList.toggle("is-scrolled", window.scrollY > 8); }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+  if (nav) {
+    var onScroll = function () { nav.classList.toggle("is-scrolled", window.scrollY > 8); };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
 
   // Mobile menu.
   var toggle = document.querySelector(".nav__toggle");
   var links = document.getElementById("nav-links");
-  function setMenu(open) {
-    toggle.setAttribute("aria-expanded", String(open));
-    links.classList.toggle("is-open", open);
-  }
-  toggle.addEventListener("click", function () {
-    setMenu(toggle.getAttribute("aria-expanded") !== "true");
-  });
-  links.addEventListener("click", function (e) {
-    if (e.target.closest("a")) setMenu(false);
-  });
-  function menuOpen() { return toggle.getAttribute("aria-expanded") === "true"; }
-  document.addEventListener("keydown", function (e) {
-    if (e.key !== "Escape" || !menuOpen()) return;
-    // Hand focus back to the toggle, or it would be lost on a now-hidden link.
-    var inside = links.contains(document.activeElement);
-    setMenu(false);
-    if (inside || document.activeElement === toggle) toggle.focus();
-  });
-  // Close when keyboard focus or a tap moves outside the menu.
-  document.addEventListener("focusin", function (e) {
-    if (menuOpen() && !links.contains(e.target) && e.target !== toggle) setMenu(false);
-  });
-  document.addEventListener("click", function (e) {
-    if (menuOpen() && !links.contains(e.target) && !toggle.contains(e.target)) setMenu(false);
-  });
-  // Reset the menu when the window grows to the desktop layout.
-  if (window.matchMedia) {
-    var desktop = matchMedia("(min-width: 821px)");
-    var onDesktop = function () { if (desktop.matches) setMenu(false); };
-    if (desktop.addEventListener) desktop.addEventListener("change", onDesktop);
-    else if (desktop.addListener) desktop.addListener(onDesktop);
-  }
-
-  // ---------- Motion ----------
-  var root = document.documentElement;
-  var motion = root.classList.contains("motion");
-
-  // Headline: reveal word by word.
-  var words = document.querySelector(".js-words");
-  if (motion && words) {
-    var label = words.textContent;
-    words.setAttribute("aria-label", label);
-    words.textContent = "";
-    label.split(" ").forEach(function (w, i, all) {
-      var span = document.createElement("span");
-      span.className = "word";
-      span.setAttribute("aria-hidden", "true");
-      span.style.setProperty("--i", i);
-      span.textContent = w;
-      words.appendChild(span);
-      if (i < all.length - 1) words.appendChild(document.createTextNode(" "));
+  if (toggle && links) {
+    var setMenu = function (open) {
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.textContent = open ? "Close" : "Menu";
+      links.classList.toggle("is-open", open);
+    };
+    var isOpen = function () { return toggle.getAttribute("aria-expanded") === "true"; };
+    toggle.addEventListener("click", function () { setMenu(!isOpen()); });
+    links.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && isOpen()) { setMenu(false); toggle.focus(); }
+    });
+    document.addEventListener("click", function (e) {
+      if (isOpen() && !links.contains(e.target) && e.target !== toggle) setMenu(false);
     });
   }
 
-  // Count-up numbers.
-  function countUp(el) {
-    var target = parseFloat(el.getAttribute("data-count"));
-    var decimals = parseInt(el.getAttribute("data-decimals") || "0", 10);
-    if (!motion || isNaN(target)) return;
-    var start = null, dur = 1400;
-    function step(ts) {
-      if (start === null) start = ts;
-      var t = Math.min(1, (ts - start) / dur);
-      var eased = 1 - Math.pow(1 - t, 3);
-      el.textContent = (target * eased).toFixed(decimals);
-      if (t < 1) requestAnimationFrame(step);
+  // Tabs (the example texts). Arrow keys move between tabs.
+  document.querySelectorAll('[role="tablist"]').forEach(function (list) {
+    var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+    function select(tab, focus) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+        var panel = document.getElementById(t.getAttribute("aria-controls"));
+        if (panel) panel.hidden = !on;
+      });
+      if (focus) tab.focus();
     }
-    el.textContent = (0).toFixed(decimals);
-    requestAnimationFrame(step);
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener("click", function () { select(tab, false); });
+      tab.addEventListener("keydown", function (e) {
+        var next = null;
+        if (e.key === "ArrowRight") next = tabs[(i + 1) % tabs.length];
+        if (e.key === "ArrowLeft") next = tabs[(i - 1 + tabs.length) % tabs.length];
+        if (e.key === "Home") next = tabs[0];
+        if (e.key === "End") next = tabs[tabs.length - 1];
+        if (next) { e.preventDefault(); select(next, true); }
+      });
+    });
+  });
+
+  // Stockholm clock in the footer.
+  var clocks = document.querySelectorAll(".js-clock");
+  if (clocks.length) {
+    var tick = function () {
+      var t;
+      try {
+        t = new Intl.DateTimeFormat("sv-SE", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Stockholm" }).format(new Date());
+      } catch (e) { return; }
+      clocks.forEach(function (c) { c.textContent = t; });
+    };
+    tick();
+    setInterval(tick, 30000);
   }
 
-  // Scroll reveal, staggered inside each group.
-  var revealEls = Array.prototype.slice.call(document.querySelectorAll("[data-reveal]"));
-  function reveal(el) {
-    if (el.classList.contains("is-in")) return;
-    el.classList.add("is-in");
-    Array.prototype.forEach.call(el.querySelectorAll("[data-count]"), countUp);
-  }
-  if (motion && "IntersectionObserver" in window) {
-    revealEls.forEach(function (el) {
-      var sibs = Array.prototype.filter.call(el.parentNode.children, function (c) { return c.hasAttribute("data-reveal"); });
-      var idx = sibs.indexOf(el);
-      if (idx > 0) el.style.setProperty("--delay", Math.min(idx, 5) * 0.09 + "s");
-    });
+  // Reveal blocks as they scroll in (CSS skips this for reduced motion).
+  var reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { reveal(e.target); io.unobserve(e.target); }
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
       });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
-    revealEls.forEach(function (el) { io.observe(el); });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    reveals.forEach(function (el) { io.observe(el); });
   } else {
-    revealEls.forEach(function (el) { el.classList.add("is-in"); });
+    reveals.forEach(function (el) { el.classList.add("in"); });
   }
 
-  // Gentle parallax on the background photos.
-  var layers = Array.prototype.slice.call(document.querySelectorAll(".hero__img, .closing__photo"));
-  if (motion && layers.length) {
-    var ticking = false;
-    function parallax() {
-      ticking = false;
-      var vh = window.innerHeight;
-      layers.forEach(function (el) {
-        var r = el.parentNode.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > vh) return;
-        var offset = (r.top + r.height / 2 - vh / 2) * -0.12;
-        el.style.setProperty("--parallax", offset.toFixed(1) + "px");
+  // Pilot form: nothing is sent to a server. It opens an email to Skolfie,
+  // or, before an address is set in config.js, shows the text to copy.
+  var form = document.getElementById("pilot-form");
+  if (form) {
+    var out = document.getElementById("pilot-out");
+    var outText = document.getElementById("pilot-text");
+    var outMsg = document.getElementById("pilot-msg");
+    var copyBtn = document.getElementById("pilot-copy");
+    var submit = form.querySelector('button[type="submit"]');
+    if (!hasEmail && submit) submit.textContent = "Prepare my request";
+
+    var labels = {
+      name: "Name", role: "Role", school: "School", municipality: "Municipality",
+      email: "Email", teachers: "Teachers who would take part", message: "Message",
+    };
+
+    function setError(field, text) {
+      var input = form.elements[field];
+      var err = document.getElementById(field + "-err");
+      if (input) input.setAttribute("aria-invalid", text ? "true" : "false");
+      if (err) err.textContent = text;
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = {};
+      Object.keys(labels).forEach(function (k) {
+        var el = form.elements[k];
+        v[k] = el ? String(el.value || "").trim() : "";
+      });
+      var firstBad = null;
+      [["name", "Please write your name."], ["school", "Please write the name of your school."]].forEach(function (p) {
+        var bad = !v[p[0]];
+        setError(p[0], bad ? p[1] : "");
+        if (bad && !firstBad) firstBad = p[0];
+      });
+      var emailOk = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(v.email);
+      setError("email", emailOk ? "" : "Please write an email address we can reply to.");
+      if (!emailOk && !firstBad) firstBad = "email";
+      var consent = form.elements.consent;
+      setError("consent", consent && consent.checked ? "" : "Please tick the box so we may reply to you.");
+      if (consent && !consent.checked && !firstBad) firstBad = "consent";
+      if (firstBad) { form.elements[firstBad].focus(); return; }
+
+      var lines = ["Founding-school pilot: interest", ""];
+      Object.keys(labels).forEach(function (k) { if (v[k]) lines.push(labels[k] + ": " + v[k]); });
+      var body = lines.join("\n");
+      var subject = "Skolfie pilot: " + v.school;
+
+      outText.textContent = body;
+      out.hidden = false;
+      if (hasEmail) {
+        outMsg.textContent = "Your email app should open with this message. If it doesn't, copy the text and send it to " + email + ".";
+        window.location.href = "mailto:" + email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      } else {
+        outMsg.textContent = "Our email address isn't on this page yet, so nothing has been sent. Copy the text and keep it until the address appears here.";
+      }
+      out.focus();
+    });
+
+    if (copyBtn) {
+      copyBtn.addEventListener("click", function () {
+        var text = outText.textContent;
+        var done = function () { copyBtn.textContent = "Copied"; setTimeout(function () { copyBtn.textContent = "Copy text"; }, 2000); };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () {});
+        } else {
+          var r = document.createRange();
+          r.selectNodeContents(outText);
+          var s = window.getSelection();
+          s.removeAllRanges();
+          s.addRange(r);
+        }
       });
     }
-    window.addEventListener("scroll", function () {
-      if (!ticking) { ticking = true; requestAnimationFrame(parallax); }
-    }, { passive: true });
-    parallax();
   }
-
-  window.__skolfieReady = true;
-
-  // Tabs in "How it works" (arrow keys move between tabs).
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
-  function select(tab, focus) {
-    tabs.forEach(function (t) {
-      var on = t === tab;
-      t.setAttribute("aria-selected", String(on));
-      t.tabIndex = on ? 0 : -1;
-      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
-    });
-    if (focus) tab.focus();
-  }
-  tabs.forEach(function (tab, i) {
-    tab.addEventListener("click", function () { select(tab, false); });
-    tab.addEventListener("keydown", function (e) {
-      var next = null;
-      if (e.key === "ArrowRight") next = tabs[(i + 1) % tabs.length];
-      if (e.key === "ArrowLeft") next = tabs[(i - 1 + tabs.length) % tabs.length];
-      if (e.key === "Home") next = tabs[0];
-      if (e.key === "End") next = tabs[tabs.length - 1];
-      if (next) { e.preventDefault(); select(next, true); }
-    });
-  });
 })();
