@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact · Skolfie</title>
+<meta name="description" content="Register your school’s interest in the Skolfie founding-school pilot.">
+<meta property="og:title" content="Contact · Skolfie">
+<meta property="og:description" content="Register your school’s interest in the Skolfie founding-school pilot.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FDFCFC">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/playfair-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script src="config.js" defer></script>
+<script src="main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+<div class="nav__in">
+<a class="nav__logo" href="index.html"><img src="assets/logo.svg" alt="Skolfie" width="94" height="28"></a>
+<button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+<ul class="nav__links" id="nav-links">
+<li><a href="how-it-works.html">How it works</a></li>
+<li><a href="schools.html">For schools</a></li>
+<li><a href="privacy.html">Privacy</a></li>
+<li><a href="contact.html">Contact</a></li>
+<li><a class="pill line small js-app" href="contact.html" hidden>Open the checker</a></li>
+<li><a class="pill small" href="contact.html">Join the pilot</a></li>
+</ul>
+</div>
+</header>
+<main id="main">
+<section class="hero page">
+<p class="kicker">Contact</p>
+<h1>Tell us about your school.</h1>
+<p class="sub">For the founding-school pilot, questions about privacy, or anything else. We reply in person.</p>
+</section>
+<section class="row" id="form"><span class="lb">Pilot interest</span><div>
+<h2>Register interest.</h2>
+<p class="big z">Fields marked optional can be left empty. Please don’t include any student texts or student names.</p>
+<form class="form mt" id="pilot-form" novalidate>
+<div class="two">
+<div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required aria-describedby="name-err"><span class="err" id="name-err" aria-live="polite"></span></div>
+<div class="field"><label for="role">Role <small>optional</small></label><select id="role" name="role"><option value="">Choose…</option><option>Teacher</option><option>Head teacher</option><option>IT or data protection</option><option>Municipality or school group</option><option>Other</option></select></div>
+</div>
+<div class="two">
+<div class="field"><label for="school">School</label><input id="school" name="school" autocomplete="organization" required aria-describedby="school-err"><span class="err" id="school-err" aria-live="polite"></span></div>
+<div class="field"><label for="municipality">Municipality <small>optional</small></label><input id="municipality" name="municipality"></div>
+</div>
+<div class="two">
+<div class="field"><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-err"><span class="err" id="email-err" aria-live="polite"></span></div>
+<div class="field"><label for="teachers">Teachers who might take part <small>optional</small></label><select id="teachers" name="teachers"><option value="">Choose…</option><option>1</option><option>2 to 5</option><option>6 to 15</option><option>More than 15</option></select></div>
+</div>
+<div class="field"><label for="message">What would you like Skolfie to help with? <small>optional</small></label><textarea id="message" name="message" rows="5"></textarea></div>
+<div class="field"><label class="check"><input type="checkbox" id="consent" name="consent" aria-describedby="consent-err"><span>Skolfie may use these details to reply to me about the pilot. Nothing else.</span></label><span class="err" id="consent-err" aria-live="polite"></span></div>
+<div><button class="pill" type="submit">Send by email</button></div>
+<div class="out" id="pilot-out" tabindex="-1" hidden aria-live="polite">
+<p id="pilot-msg"></p>
+<pre id="pilot-text"></pre>
+<div><button class="pill line small" type="button" id="pilot-copy">Copy text</button></div>
+</div>
+</form>
+</div><span class="ix" aria-hidden="true">[01]</span></section>
+<section class="row"><span class="lb">Other ways</span><div>
+<h2>Email.</h2>
+<p class="big"><span class="js-email">Our email address will appear here soon.</span></p>
+<p class="big z">Skolfie is an early-stage project in Sweden. We answer in English or Swedish.</p>
+</div><span class="ix" aria-hidden="true">[02]</span></section>
+</main>
+<footer class="foot">
+<div class="foot__in">
+<div><img src="assets/logo.svg" alt="Skolfie" width="88" height="26"><p>A second reading for student texts. A basis for the conversation, not proof.</p></div>
+<div><b>Product</b><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="how-it-works.html#results">Result states</a></li><li><a href="how-it-works.html#limits">Limits</a></li><li><a href="how-it-works.html#testing">Testing</a></li></ul></div>
+<div><b>Schools</b><ul><li><a href="schools.html">Founding-school pilot</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+<div><b>Sweden</b><ul><li><span class="js-clock">--:--</span> local time</li><li>Test version</li><li>English texts only</li></ul></div>
+</div>
+<p class="giant" aria-hidden="true">Skolfie</p>
+<div class="legal"><span>© <span class="js-year">2026</span> Skolfie</span><span>Photos on this site are illustrations, not pictures of real pupils or schools.</span><span>Fonts: Playfair Display and Inter Tight, SIL Open Font License.</span></div>
+</footer>
+</body>
+</html>

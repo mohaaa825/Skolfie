@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it works · Skolfie</title>
+<meta name="description" content="How Skolfie reads a text: writing style, a trained language model, predictability and passages, combined into four plain-language results with a next step.">
+<meta property="og:title" content="How it works · Skolfie">
+<meta property="og:description" content="How Skolfie reads a text: writing style, a trained language model, predictability and passages, combined into four plain-language results with a next step.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FDFCFC">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/playfair-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script src="config.js" defer></script>
+<script src="main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+<div class="nav__in">
+<a class="nav__logo" href="index.html"><img src="assets/logo.svg" alt="Skolfie" width="94" height="28"></a>
+<button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+<ul class="nav__links" id="nav-links">
+<li><a href="how-it-works.html">How it works</a></li>
+<li><a href="schools.html">For schools</a></li>
+<li><a href="privacy.html">Privacy</a></li>
+<li><a href="contact.html">Contact</a></li>
+<li><a class="pill line small js-app" href="contact.html" hidden>Open the checker</a></li>
+<li><a class="pill small" href="contact.html">Join the pilot</a></li>
+</ul>
+</div>
+</header>
+<main id="main">
+<section class="hero page">
+<p class="kicker">How it works</p>
+<h1>Several readers. One plain answer.</h1>
+<p class="sub">Skolfie reads a text in a few independent ways, weighs them together, and tells you what it found in words a teacher can use.</p>
+</section>
+<section class="row"><span class="lb">The readers</span><div>
+<h2>Four ways of reading a text.</h2>
+<div class="grid2 mt">
+<div class="tile reveal"><h3>Writing style</h3><p class="z">About 130 measurable traits: how much sentence lengths vary, how rich the vocabulary is, how often small function words and punctuation appear. One of them is Burrows’ Delta, a classic method for telling writers apart.</p></div>
+<div class="tile reveal"><h3>A trained language model</h3><p class="z">A DeBERTa model fine-tuned on human and AI-written texts, including about 3,000 student-style essays written by recent AI models.</p></div>
+<div class="tile reveal"><h3>Predictability</h3><p class="z">How predictable each word is to open language models that run inside Skolfie, not as an outside service. AI text tends to choose the expected word more often than people do.</p></div>
+<div class="tile reveal"><h3>Passages</h3><p class="z">Long texts are also read in parts of about sixty words, so a text that is partly AI can get a Mixed result with the passages marked. This part is being retrained for the newest AI models.</p></div>
+</div>
+<p class="big z mt">A calibrated combiner weighs the readers together. It is designed to avoid flagging honest work, even if that means sometimes missing AI text. We think that is the right trade for a school, and we are measuring how well it does this.</p>
+</div><span class="ix" aria-hidden="true">[01]</span></section>
+<section class="row" id="results"><span class="lb">Result states</span><div>
+<h2>Four results, each with a next step.</h2>
+<p class="big z">In ink, never red or green, and never a percentage. The words describe patterns in the text, not the student.</p>
+<div class="studio mt" aria-label="The result screen, shown at an angle">
+<div class="studio__persp"><div class="tilt"><div class="win"><div class="win__bar" aria-hidden="true"><i></i><i></i><i></i><img src="assets/logo.svg" alt="" width="51" height="15"><span>Illustration</span></div><div class="win__cols"><div class="win__doc"><small>History essay · Upper secondary · excerpt of 640 words · made-up sample</small><p><mark>The Industrial Revolution marked a pivotal turning point in human history, fundamentally transforming the way societies lived and worked.</mark> <mark>Originating in Britain in the late eighteenth century, it was driven by a combination of technological innovation, natural resources and expanding markets.</mark></p><p><mark>Furthermore, the rapid growth of cities brought both opportunities and challenges, reshaping social structures in profound ways.</mark></p></div><div class="win__side"><h3>Skolfie’s reading</h3><span class="state dark"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="currentColor"/></svg>Patterns common in AI text</span><div class="rs"><b>Rhythm</b>Almost every sentence has the same length and shape.</div><div class="rs"><b>Wording</b>Many general phrases, such as “pivotal turning point” and “in profound ways”, and little personal voice.</div><div class="rs next"><b>Next step</b>Talk with the student about how the text was written. Not grounds for a grade or a sanction.</div></div></div></div></div><div class="shadow"></div></div>
+<div class="ctrl" aria-hidden="true"><div class="seg"><span class="on">Text</span><span>Reasons</span><span>Limits</span></div><div class="dial"><span><b>640</b>words</span></div><div class="dial"><span><b>11</b>parts</span></div><div class="dial"><span><b>EN</b>lang</span></div><div class="go"><span>Read text</span></div></div>
+</div>
+<div class="grid2 mt"><div class="tile white reveal"><span class="state"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Mostly human-like patterns</span><p style="margin-top:18px;font-size:17px">The text reads like one person’s writing throughout.</p><p class="z" style="margin-top:8px">Next step: No action needed. Skolfie never confirms that a text is human.</p></div><div class="tile white reveal"><span class="state dark"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="currentColor"/></svg>Patterns common in AI text</span><p style="margin-top:18px;font-size:17px">Several passages share patterns common in AI-generated text.</p><p class="z" style="margin-top:8px">Next step: Talk with the student about how it was written. Not grounds for a grade or a sanction.</p></div><div class="tile white reveal"><span class="state"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13Z" fill="currentColor"/></svg>Mixed patterns</span><p style="margin-top:18px;font-size:17px">Some passages read like the student’s own voice, others do not.</p><p class="z" style="margin-top:8px">Next step: Talk about the marked passages.</p></div><div class="tile white reveal"><span class="state dash"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2.5 2.5"/></svg>Not enough to say</span><p style="margin-top:18px;font-size:17px">Too short or too unusual for a useful reading.</p><p class="z" style="margin-top:8px">Next step: Read it yourself. Nothing is wrong with the text.</p></div></div>
+</div><span class="ix" aria-hidden="true">[02]</span></section>
+<section class="row"><span class="lb">Length and language</span><div>
+<h2>Longer is better. English for now.</h2>
+<ul class="ledger mt">
+<li><b>Under 30 words</b><span>No result. There is too little to read.</span></li>
+<li><b>30 to 150 words</b><span>A result with a warning that short texts are harder to judge.</span></li>
+<li><b>About 150 words or more</b><span>A solid reading. Essays and longer assignments work best.</span></li>
+<li><b>English only</b><span>Skolfie reads English texts. Other languages get a warning instead of a reliable result.</span></li>
+</ul>
+</div><span class="ix" aria-hidden="true">[03]</span></section>
+<section class="row" id="limits"><span class="lb">Limits</span><div>
+<h2>Where it is weaker, it says so.</h2>
+<div class="grid3 mt">
+<div class="tile reveal"><h3>English learners</h3><p class="z">Detectors flag essays by English learners more often. An earlier version of Skolfie wrongly flagged about 1 in 4 essays in a public set of English-learner exam essays (TOEFL). We have not re-measured this on the current model, so every AI or Mixed result carries a warning.</p></div>
+<div class="tile reveal"><h3>Newest AI models</h3><p class="z">New models appear every few months. We retrain Skolfie with essays from new models and are setting up tests on models it was not trained on. It can lag behind the newest ones.</p></div>
+<div class="tile reveal"><h3>Edited text</h3><p class="z">Heavily rewritten AI text, or text run through a rewording tool, is harder to read. Hidden characters and look-alike letters are undone before reading, and the result says when they were found.</p></div>
+</div>
+</div><span class="ix" aria-hidden="true">[04]</span></section>
+<section class="row" id="testing"><span class="lb">Testing</span><div>
+<h2>Our numbers are being re-measured.</h2>
+<p class="big">In November 2026 an independent review found that our test set was easier than a real classroom. We took our old accuracy numbers down.</p>
+<ul class="ledger mt">
+<li><b>Real student writing</b><span>The new tests use essays written by real students, including English learners.</span></li>
+<li><b>Several AI companies</b><span>AI essays from models by several companies, including models Skolfie was not trained on.</span></li>
+<li><b>Everyday formatting</b><span>Essays typed in Word, with curly quotes and long dashes, so formatting cannot give the answer away.</span></li>
+<li><b>Error margins</b><span>We will publish how often Skolfie finds AI text and how often it flags honest work, with error margins, before schools use it.</span></li>
+</ul>
+</div><span class="ix" aria-hidden="true">[05]</span></section>
+<section class="row"><span class="lb">Use it well</span><div>
+<h2>A basis for the conversation.</h2>
+<div class="grid3 mt">
+<div class="tile white reveal"><span class="num">1</span><p>Read the text yourself first. You know the student’s voice.</p></div>
+<div class="tile white reveal"><span class="num">2</span><p>Use the marked passages to ask questions: how did you work on this part?</p></div>
+<div class="tile white reveal"><span class="num">3</span><p>Look at other evidence, such as drafts, notes and earlier work, before you decide anything.</p></div>
+</div>
+</div><span class="ix" aria-hidden="true">[06]</span></section>
+<section class="closing"><img class="bg" src="assets/photos/schoolyard-autumn.jpg" alt="" loading="lazy" width="1600" height="889"><div><h2>Try it with your own class.</h2><p>Join the founding-school pilot.</p><a class="pill light" href="schools.html">About the pilot</a></div></section>
+</main>
+<footer class="foot">
+<div class="foot__in">
+<div><img src="assets/logo.svg" alt="Skolfie" width="88" height="26"><p>A second reading for student texts. A basis for the conversation, not proof.</p></div>
+<div><b>Product</b><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="how-it-works.html#results">Result states</a></li><li><a href="how-it-works.html#limits">Limits</a></li><li><a href="how-it-works.html#testing">Testing</a></li></ul></div>
+<div><b>Schools</b><ul><li><a href="schools.html">Founding-school pilot</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+<div><b>Sweden</b><ul><li><span class="js-clock">--:--</span> local time</li><li>Test version</li><li>English texts only</li></ul></div>
+</div>
+<p class="giant" aria-hidden="true">Skolfie</p>
+<div class="legal"><span>© <span class="js-year">2026</span> Skolfie</span><span>Photos on this site are illustrations, not pictures of real pupils or schools.</span><span>Fonts: Playfair Display and Inter Tight, SIL Open Font License.</span></div>
+</footer>
+</body>
+</html>
