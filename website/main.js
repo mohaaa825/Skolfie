@@ -131,36 +131,21 @@
     reveals.forEach(function (el) { el.classList.add("in"); });
   }
 
-  // Film clips: play only while on screen, never for reduced motion, and
-  // let visitors pause all motion (remembered on this device).
+  // Film clips: play only while on screen, and never for reduced motion.
   var clips = Array.prototype.slice.call(document.querySelectorAll("video.bg, .film video"));
-  var motionButtons = document.querySelectorAll(".js-motion");
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var paused = false;
-  try { paused = localStorage.getItem("skolfie-motion") === "off"; } catch (e) { /* private mode */ }
   if (reduce) doc.classList.add("no-motion");
   var visible = new Set();
   function sync() {
     clips.forEach(function (v) {
-      if (!reduce && !paused && visible.has(v)) {
+      if (!reduce && visible.has(v)) {
         var p = v.play();
         if (p && p.catch) p.catch(function () {});
       } else if (!v.paused) {
         v.pause();
       }
     });
-    motionButtons.forEach(function (b) {
-      b.setAttribute("aria-pressed", String(paused));
-      b.textContent = paused ? "Play motion" : "Pause motion";
-    });
   }
-  motionButtons.forEach(function (b) {
-    b.addEventListener("click", function () {
-      paused = !paused;
-      try { localStorage.setItem("skolfie-motion", paused ? "off" : "on"); } catch (e) { /* ignore */ }
-      sync();
-    });
-  });
   if (clips.length && !reduce) {
     if ("IntersectionObserver" in window) {
       var vio = new IntersectionObserver(function (entries) {

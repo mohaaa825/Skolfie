@@ -136,3 +136,9 @@ def test_no_accuracy_percentages_on_the_site():
     for name in PAGES:
         text = re.sub(r"<[^>]+>", " ", _read(name))
         assert not re.search(r"\d+(\.\d+)?\s?%", text), name
+
+
+def test_home_has_no_test_version_wording_or_pause_button():
+    html = (SITE / "index.html").read_text(encoding="utf-8")
+    assert "test version" not in html.lower()
+    assert "js-motion" not in html and "Pause motion" not in html
