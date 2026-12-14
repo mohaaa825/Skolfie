@@ -131,6 +131,54 @@
     reveals.forEach(function (el) { el.classList.add("in"); });
   }
 
+  // Film clips: play only while on screen, never for reduced motion, and
+  // let visitors pause all motion (remembered on this device).
+  var clips = Array.prototype.slice.call(document.querySelectorAll("video.bg, .film video"));
+  var motionButtons = document.querySelectorAll(".js-motion");
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var paused = false;
+  try { paused = localStorage.getItem("skolfie-motion") === "off"; } catch (e) { /* private mode */ }
+  if (reduce) doc.classList.add("no-motion");
+  var visible = new Set();
+  function sync() {
+    clips.forEach(function (v) {
+      if (!reduce && !paused && visible.has(v)) {
+        var p = v.play();
+        if (p && p.catch) p.catch(function () {});
+      } else if (!v.paused) {
+        v.pause();
+      }
+    });
+    motionButtons.forEach(function (b) {
+      b.setAttribute("aria-pressed", String(paused));
+      b.textContent = paused ? "Play motion" : "Pause motion";
+    });
+  }
+  motionButtons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      paused = !paused;
+      try { localStorage.setItem("skolfie-motion", paused ? "off" : "on"); } catch (e) { /* ignore */ }
+      sync();
+    });
+  });
+  if (clips.length && !reduce) {
+    if ("IntersectionObserver" in window) {
+      var vio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) visible.add(en.target); else visible.delete(en.target);
+        });
+        sync();
+      }, { rootMargin: "200px 0px" });
+      clips.forEach(function (v) { vio.observe(v); });
+    } else {
+      clips.forEach(function (v) { visible.add(v); });
+    }
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) clips.forEach(function (v) { v.pause(); }); else sync();
+    });
+  }
+  sync();
+
   // Pilot form: nothing is sent to a server. It opens an email to Skolfie,
   // or, before an address is set in config.js, shows the text to copy.
   var form = document.getElementById("pilot-form");

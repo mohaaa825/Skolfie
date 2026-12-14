@@ -29,8 +29,10 @@ class _Collector(HTMLParser):
             self.controls.append(a["aria-controls"])
         if tag in ("a", "link") and a.get("href"):
             self.hrefs.append(a["href"])
-        if tag in ("script", "img") and a.get("src"):
+        if tag in ("script", "img", "source") and a.get("src"):
             self.srcs.append(a["src"])
+        if tag == "video" and a.get("poster"):
+            self.srcs.append(a["poster"])
         if tag == "img" and "alt" not in a:
             self.imgs_without_alt.append(a.get("src", ""))
 
@@ -98,13 +100,23 @@ def test_brand_tokens():
     assert "playfair display" in css and "inter tight" in css
 
 
-def test_photos_exist_and_are_light():
+def test_film_clips_have_posters_and_stay_light():
     refs = set()
     for name in PAGES:
-        refs |= {s for s in _page(name).srcs if s.startswith("assets/photos/")}
-    assert refs, "expected photos"
+        refs |= {s for s in _page(name).srcs if s.startswith(("assets/photos/", "assets/video/"))}
+    clips = {r for r in refs if r.endswith((".mp4", ".webm"))}
+    assert clips, "expected film clips"
+    for clip in clips:
+        assert f"assets/photos/{Path(clip).stem}.jpg" in refs, f"{clip} has no poster"
     for ref in refs:
-        assert (SITE / ref).stat().st_size < 400_000, f"{ref} is too heavy"
+        limit = 1_000_000 if ref.endswith((".mp4", ".webm")) else 400_000
+        assert (SITE / ref).stat().st_size < limit, f"{ref} is too heavy"
+
+
+def test_clips_never_autoplay_without_script():
+    for name in PAGES:
+        for tag in re.findall(r"<video[^>]*>", _read(name)):
+            assert "autoplay" not in tag and "muted" in tag and "playsinline" in tag
 
 
 def test_motion_respects_reduced_motion():

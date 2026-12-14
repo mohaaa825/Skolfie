@@ -31,9 +31,15 @@ ink, never as a percentage. Fonts are self-hosted under the SIL Open Font
 License (`assets/fonts/`).
 
 `assets/logo.svg` is the outlined Playfair wordmark, `assets/icon.svg` and
-`assets/mark.svg` the pen-ring mark. The photos in `assets/photos/` are
-generated film-style stand-ins; replace them with real analogue photos under
-the same names (keep each under 400 KB). No faces of real pupils.
+`assets/mark.svg` the pen-ring mark.
+
+The film clips in `assets/video/` (12-second loops, WebM first, MP4 fallback)
+are generated stand-ins; `assets/photos/` holds their first frames as
+posters. A grain layer (`assets/grain.png`) moves over every clip in CSS.
+Clips play only while on screen, never with reduced motion, and the
+"Pause motion" button stops them all. To use real footage, replace the
+files under the same names (each clip under 1 MB, poster under 400 KB,
+no faces of real pupils).
 
 ## Claims
 
