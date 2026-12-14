@@ -137,8 +137,24 @@ button, input, select, textarea { font: inherit; color: inherit; }
   border-radius: 16px; overflow: hidden; background: #8FA9C9;
   padding: clamp(40px, 7vw, 110px) 0;
 }
-.frame > img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.frame .stage { position: relative; display: grid; place-items: center; }
+.frame > .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.frame .stage { position: relative; z-index: 2; display: grid; place-items: center; }
+
+/* film clips: a moving grain layer over every clip and its poster */
+.frame::after, .closing::after, .film figure::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: url(assets/grain.png); opacity: .2; mix-blend-mode: overlay;
+}
+video.bg { background: #8FA9C9; }
+.motion {
+  position: absolute; right: 14px; bottom: 14px; z-index: 3;
+  min-height: 34px; padding: 0 14px; border: 0; border-radius: 99px; cursor: pointer;
+  background: rgba(9, 9, 11, .55); color: #fff; font: 400 13px/1 var(--sans);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.motion:hover { background: rgba(9, 9, 11, .8); }
+.motion:focus-visible { outline-color: #fff; }
+.no-motion .motion, html:not(.js) .motion { display: none; }
 .caption { font-size: 13.5px; color: var(--zinc); margin: 14px auto 0; max-width: 1360px; text-align: left; }
 
 /* ---------- product window ---------- */
@@ -285,8 +301,8 @@ mark {
 .film { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 280px 280px; gap: 12px; }
 .film figure { margin: 0; position: relative; border-radius: var(--radius); overflow: hidden; background: #ccc; }
 .film figure:first-child { grid-row: span 2; }
-.film img { width: 100%; height: 100%; object-fit: cover; }
-.film figcaption { position: absolute; left: 14px; bottom: 12px; color: #fff; font-size: 13px; text-shadow: 0 1px 8px rgba(0,0,0,.45); }
+.film video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.film figcaption { z-index: 2; position: absolute; left: 14px; bottom: 12px; color: #fff; font-size: 13px; text-shadow: 0 1px 8px rgba(0,0,0,.45); }
 @media (max-width: 820px) {
   .film { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
   .film figure { aspect-ratio: 4/5; }
@@ -333,8 +349,8 @@ mark {
   display: grid; align-content: start; justify-items: center; text-align: center;
   padding: clamp(72px, 10vw, 120px) var(--gutter) 0; overflow: hidden;
 }
-.closing img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.closing > div { position: relative; }
+.closing .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.closing > div { position: relative; z-index: 2; }
 .closing h2 { font: 400 clamp(40px, 5.6vw, 76px)/1 var(--serif); letter-spacing: -.05em; color: #fff; margin: 0 auto 24px; max-width: 14ch; text-shadow: 0 2px 30px rgba(0,0,0,.3); }
 .closing p { color: #fff; margin: -8px auto 26px; max-width: 36ch; text-shadow: 0 1px 14px rgba(0,0,0,.4); font-weight: 400; }
 
@@ -363,13 +379,17 @@ mark {
   .js .reveal.in { opacity: 1; transform: none; }
   .studio .tilt { transition: transform .7s ease; }
   .studio:hover .tilt { transform: rotateX(14deg) rotateZ(-4deg) rotateY(4deg); }
-  .win__doc mark { transition: background-size .5s; }
+  .frame::after, .closing::after, .film figure::after { animation: grain .9s steps(6) infinite; }
+}
+@keyframes grain {
+  0% { background-position: 0 0; } 20% { background-position: -47px 31px; } 40% { background-position: 63px -22px; }
+  60% { background-position: -18px -71px; } 80% { background-position: 39px 58px; } 100% { background-position: 0 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
 
 @media print {
-  .nav, .closing, .giant, .frame img.bg { display: none; }
+  .nav, .closing, .giant, .frame .bg, .motion { display: none; }
   body { background: #fff; }
 }
