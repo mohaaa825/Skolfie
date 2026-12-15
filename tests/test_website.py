@@ -146,8 +146,9 @@ def test_home_has_no_test_version_wording_or_pause_button():
 
 
 def test_site_reads_as_finished_product():
-    banned = ["early pilot", "test version", "for now", "founding-school pilot", "join the pilot",
-              "re-measur", "next version", "· draft", "planned", "google colab", 'id="testing"', "#testing"]
+    banned = ["early pilot", "test version", "for now", "founding-school pilot",
+              "join the pilot", "re-measur", "next version", "· draft", "planned",
+              "google colab", 'id="testing"', "#testing"]
     for name in PAGES:
         html = _read(name).lower()
         for word in banned:
