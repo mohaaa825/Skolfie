@@ -8,11 +8,11 @@ Static site for schools and investors, published to GitHub Pages by
 
 | File | Page |
 |---|---|
-| `index.html` | Home: hero, example texts, how it works, principles, limits, pilot |
-| `how-it-works.html` | The readers, result states, length and language, limits, testing |
-| `schools.html` | Founding-school pilot and school FAQ |
-| `privacy.html` | Privacy today and before schools (marked Draft) |
-| `contact.html` | Pilot interest form (builds an email; nothing is posted to a server) |
+| `index.html` | Home: hero, example texts, how it works, principles, for schools, FAQ |
+| `how-it-works.html` | The readers, result states, length and language, limits, use it well |
+| `schools.html` | For schools: what you get, how to start, student data, FAQ |
+| `privacy.html` | Privacy: how student texts are handled, rights, this website |
+| `contact.html` | Contact form (builds an email; nothing is posted to a server) |
 
 The header and footer are repeated in every page; change them in all five.
 
