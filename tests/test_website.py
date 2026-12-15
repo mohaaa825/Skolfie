@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 SITE = Path(__file__).resolve().parents[1] / "website"
-PUBLIC_URL = "https://mohaaa825.github.io/Skolfie/"
+PUBLIC_URL = "https://skolfie.com/"
 PAGES = ("index.html", "how-it-works.html", "schools.html", "privacy.html", "contact.html")
 
 
@@ -214,4 +214,4 @@ def test_sitemap_and_404():
         assert f"<loc>{PUBLIC_URL}sv/{path}</loc>" in sitemap
     page404 = (SITE / "404.html").read_text(encoding="utf-8")
     assert '<meta name="robots" content="noindex">' in page404
-    assert '<base href="/Skolfie/">' in page404
+    assert '<base href="/">' in page404

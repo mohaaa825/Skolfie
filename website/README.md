@@ -3,6 +3,8 @@
 Static site for schools and investors, published to GitHub Pages by
 `.github/workflows/pages.yml` on every push to `main` that touches `website/`
 (one-time setup: repo Settings → Pages → Source: GitHub Actions).
+Live at https://skolfie.com/ (custom domain in the same settings); skolfie.se
+redirects there through the `skolfie-se-redirect` repo.
 This README is not published. Swedish pages are in `sv/`; `sitemap.xml` and
 `404.html` are generated with the pages.
 
