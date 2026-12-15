@@ -171,3 +171,17 @@ def test_site_does_not_expose_model_internals():
         html = _read(name).lower()
         for word in secret:
             assert word not in html, (name, word)
+
+
+def test_swedish_pages_exist_and_resolve():
+    for name in PAGES:
+        sv = SITE / "sv" / name
+        html = sv.read_text(encoding="utf-8")
+        assert '<html lang="sv">' in html, name
+        assert f'href="../{name}" hreflang="en"' in html, name
+        for ref in re.findall(r'(?:src|href|poster)="([^"#?]+)', html):
+            if ref.startswith(("http", "mailto:", "data:")):
+                continue
+            assert (sv.parent / ref).resolve().exists(), (name, ref)
+        en = (SITE / name).read_text(encoding="utf-8")
+        assert f'href="sv/{name}" hreflang="sv"' in en, name

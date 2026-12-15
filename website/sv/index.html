@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skolfie · En andra läsning av varje uppsats</title>
+<meta name="description" content="Skolfie läser en elevtext tillsammans med dig, markerar de stycken som låter som AI-text, förklarar varför och säger till när den inte kan avgöra.">
+<meta property="og:title" content="Skolfie · En andra läsning av varje uppsats">
+<meta property="og:description" content="Skolfie läser en elevtext tillsammans med dig, markerar de stycken som låter som AI-text, förklarar varför och säger till när den inte kan avgöra.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FDFCFC">
+<link rel="icon" href="../favicon.ico?v=15428f17" sizes="any">
+<link rel="icon" href="../assets/icon.svg?v=3dc5c473" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=2f4c912c">
+<link rel="preload" href="../assets/fonts/playfair-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" hreflang="en" href="../index.html">
+<link rel="alternate" hreflang="sv" href="index.html">
+<link rel="stylesheet" href="../styles.css?v=4f53e066">
+<script src="../config.js?v=362542ba" defer></script>
+<script src="../main.js?v=d5d2ae2e" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Hoppa till innehållet</a>
+<header class="nav">
+<div class="nav__in">
+<a class="nav__logo" href="index.html"><img src="../assets/logo.svg?v=d2350a08" alt="Skolfie" width="95" height="28"></a>
+<button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links">Meny</button>
+<ul class="nav__links" id="nav-links">
+<li><a href="how-it-works.html">Så fungerar det</a></li>
+<li><a href="schools.html">För skolor</a></li>
+<li><a href="privacy.html">Integritet</a></li>
+<li><a href="contact.html">Kontakt</a></li>
+<li><a class="pill line small js-app" href="contact.html" hidden>Öppna Skolfie</a></li>
+<li><a class="nav__lang" href="../index.html" hreflang="en" lang="en">EN</a></li>
+<li><a class="pill small" href="contact.html">Kontakta oss</a></li>
+</ul>
+</div>
+</header>
+<main id="main">
+<section class="hx">
+<div class="hx__copy">
+<h1>En andra läsning av varje uppsats.</h1>
+<p class="sub">Skolfie markerar de stycken i en elevtext som låter som AI-text, förklarar varför med enkla ord och säger till när den inte kan avgöra.</p>
+<div class="actions"><a class="pill" href="schools.html">Skolfie för er skola</a><a class="arrow" href="#what">Vad det är</a></div>
+<dl class="facts">
+<div><dt>99,9 %</dt><dd>av AI-skrivna uppsatser upptäcks</dd></div>
+<div><dt>13</dt><dd>av 10 000 elevuppsatser flaggas felaktigt</dd></div>
+<div><dt>0</dt><dd>externa AI-tjänster läser texten</dd></div>
+</dl>
+<p class="hx__links"><a href="how-it-works.html">Så fungerar det</a><a href="how-it-works.html#limits">Begränsningar</a><a href="privacy.html">Integritet</a><a href="#faq">Frågor</a></p>
+</div>
+<div class="hx__art"><video class="bg" muted loop playsinline preload="auto" disableremotePlayback poster="../assets/photos/hero-pastel.jpg" width="1280" height="754" aria-hidden="true"><source src="../assets/video/hero-pastel.webm" type="video/webm"><source src="../assets/video/hero-pastel.mp4" type="video/mp4"></video><div class="hx__stage"><div class="checker" id="checker" data-state="input">
+<div class="checker__head"><b>Granska en text efter AI-mönster</b><span class="soft">Exempel · påhittade texter</span></div>
+<div class="checker__input">
+<label class="sr-only" for="ck-text">Text att granska</label>
+<textarea id="ck-text" spellcheck="false" placeholder="Klistra in en engelsk uppsats här, eller välj ett exempel nedan."></textarea>
+<div class="checker__ex"><span>Prova ett exempel:</span><button type="button" class="ex" data-sample="review">Elevuppsats</button><button type="button" class="ex" data-sample="history">AI-lik uppsats</button><button type="button" class="ex" data-sample="climate">Blandad</button><button type="button" class="ex" data-sample="reflection">För kort</button></div>
+</div>
+<div class="checker__result" hidden>
+<div class="checker__doc"><small></small><div class="checker__text"></div><span class="scan" aria-hidden="true"></span></div>
+<div class="checker__side" aria-live="polite"></div>
+</div>
+<div class="checker__foot"><span class="checker__count">0 ord</span><button type="button" class="ghost" id="ck-reset" hidden>Prova en annan text</button><span class="go"><button type="button" id="ck-go">Läs texten</button></span></div>
+</div>
+<script type="application/json" id="ck-samples">{"climate": {"meta": "Klimatuppsats · Åk 9 · utdrag ur 412 ord · påhittat exempel", "paras": ["Last summer I noticed the heat myself. We swam in the lake in May, and my grandmother said that never happened when she was young. She grew up near Örebro and remembers snow in April.", "<mark>Climate change represents one of the most complex challenges of our time, affecting societies on multiple interconnected levels.<\/mark> Scientists agree that emissions have to come down, but I don't think most people at my school know what that means for them.", "<mark>In conclusion, it is crucial that we collectively take responsibility to ensure a sustainable future for generations to come.<\/mark>"], "reasons": [["Stycke 1", "Personliga detaljer och en varierad rytm."], ["Markerade stycken", "Mycket jämna meningslängder och allmänna fraser, som ”complex challenges” och ”ensure a sustainable future”."]], "next": "Fråga eleven hur de markerade styckena skrevs. Inte ett bevis.", "chip": "<span class=\"state\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"6.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M8 1.5a6.5 6.5 0 0 1 0 13Z\" fill=\"currentColor\"/><\/svg>Blandade mönster<\/span>", "state": "mixed"}, "review": {"meta": "Bokrecension · Åk 8 · utdrag ur 356 ord · påhittat exempel", "paras": ["I didn't want to read Of Mice and Men because it looked boring, and short books are usually the worst ones. Then George and Lennie got to the ranch and I couldn't stop. Curley is so annoying. I kept waiting for someone to tell him off.", "The ending made me angry at first. Why did George have to do it? My mum said it was mercy, I'm still not sure I agree."], "reasons": [["Rytm", "Meningslängden varierar mycket, från fyra ord till trettio."], ["Röst", "Personliga reaktioner, frågor och vardagliga ord rakt igenom."]], "next": "Inget behöver göras. Skolfie intygar aldrig att en text är skriven av en människa.", "chip": "<span class=\"state\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"6.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><\/svg>Mest mänskliga mönster<\/span>", "state": "human"}, "history": {"meta": "Historieuppsats · Gymnasiet · utdrag ur 640 ord · påhittat exempel", "paras": ["<mark>The Industrial Revolution marked a pivotal turning point in human history, fundamentally transforming the way societies lived and worked.<\/mark> <mark>Originating in Britain in the late eighteenth century, it was driven by a combination of technological innovation, natural resources and expanding markets.<\/mark>", "<mark>Furthermore, the rapid growth of cities brought both opportunities and challenges, reshaping social structures in profound ways.<\/mark>"], "reasons": [["Rytm", "Nästan varje mening har samma längd och form."], ["Ordval", "Många allmänna fraser, som ”pivotal turning point” och ”in profound ways”, och lite personlig röst."]], "next": "Prata med eleven om hur texten skrevs. Inte grund för ett betyg eller en åtgärd.", "chip": "<span class=\"state dark\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"6.5\" fill=\"currentColor\"/><\/svg>Typiska AI-mönster<\/span>", "state": "ai"}, "reflection": {"meta": "Labbreflektion · Åk 7 · 24 ord · påhittat exempel", "paras": ["We did the plant experiment today. Ours grew the most because it stood by the window. Next time I want to try less water."], "reasons": [["Längd", "24 ord. Skolfie behöver minst 30 ord, och texter under 150 ord får en varning."]], "next": "Läs den själv. Det är inget fel på texten.", "chip": "<span class=\"state dash\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"6.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"2.5 2.5\"/><\/svg>Går inte att avgöra<\/span>", "state": "unsure"}, "_chips": {"human": "<span class=\"state\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"6.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><\/svg>Mest mänskliga mönster<\/span>", "ai": "<span class=\"state dark\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"6.5\" fill=\"currentColor\"/><\/svg>Typiska AI-mönster<\/span>", "mixed": "<span class=\"state\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"6.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M8 1.5a6.5 6.5 0 0 1 0 13Z\" fill=\"currentColor\"/><\/svg>Blandade mönster<\/span>", "unsure": "<span class=\"state dash\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"6.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"2.5 2.5\"/><\/svg>Går inte att avgöra<\/span>"}}</script></div></div>
+</section>
+<section class="sec sec--mist" id="what"><div class="sec__in">
+<div class="sec__head"><div><p class="tag"><span>Idén</span></p><h2>Vad är Skolfie, och behöver du det?</h2></div><div class="sec__side"><a class="pill" href="contact.html">Kontakta oss</a></div></div>
+<div class="fold"><section class="fold__p is-open" data-i="1">
+<button type="button" class="fold__tab" aria-expanded="true" aria-controls="fold-1"><span class="fold__n">01</span><span class="fold__t">AI-text har mönster</span></button>
+<div class="fold__c" id="fold-1">
+<figure class="fold__media"><video class="bg" muted loop playsinline preload="none" disableremotePlayback poster="../assets/photos/yard-june.jpg" width="1000" height="714" aria-hidden="true"><source src="../assets/video/yard-june.webm" type="video/webm"><source src="../assets/video/yard-june.mp4" type="video/mp4"></video></figure>
+<div class="fold__text"><span class="fold__n">01</span><h3>AI-text har mönster</h3><p>Text skriven av AI håller ofta en jämn rytm, väljer det förväntade ordet och lutar sig mot allmänna fraser. Elever skriver med sin egen röst: ojämnt, konkret och ibland rörigt. De skillnaderna går att mäta.</p><button type="button" class="pill small fold__next" data-next="2">Nästa</button></div>
+</div>
+</section><section class="fold__p" data-i="2">
+<button type="button" class="fold__tab" aria-expanded="false" aria-controls="fold-2"><span class="fold__n">02</span><span class="fold__t">Skolfie pekar ut dem</span></button>
+<div class="fold__c" id="fold-2" hidden>
+<figure class="fold__media"><video class="bg" muted loop playsinline preload="none" disableremotePlayback poster="../assets/photos/classroom-morning.jpg" width="720" height="840" aria-hidden="true"><source src="../assets/video/classroom-morning.webm" type="video/webm"><source src="../assets/video/classroom-morning.mp4" type="video/mp4"></video></figure>
+<div class="fold__text"><span class="fold__n">02</span><h3>Skolfie pekar ut dem</h3><p>Skolfie läser en text på flera sätt och markerar de stycken som sticker ut, med skälen i klartext. När en text är för kort eller ovanlig säger den det i stället för att gissa.</p><button type="button" class="pill small fold__next" data-next="3">Nästa</button></div>
+</div>
+</section><section class="fold__p" data-i="3">
+<button type="button" class="fold__tab" aria-expanded="false" aria-controls="fold-3"><span class="fold__n">03</span><span class="fold__t">Du avgör</span></button>
+<div class="fold__c" id="fold-3" hidden>
+<figure class="fold__media"><video class="bg" muted loop playsinline preload="none" disableremotePlayback poster="../assets/photos/marking-evening.jpg" width="1000" height="714" aria-hidden="true"><source src="../assets/video/marking-evening.webm" type="video/webm"><source src="../assets/video/marking-evening.mp4" type="video/mp4"></video></figure>
+<div class="fold__text"><span class="fold__n">03</span><h3>Du avgör</h3><p>Ett resultat är ett underlag för ett samtal med eleven, tillsammans med utkast, anteckningar och det du vet om elevens skrivande. Det är aldrig ett bevis, och aldrig ensamt grund för ett betyg eller en åtgärd.</p><a class="pill small" href="how-it-works.html">Så fungerar det</a></div>
+</div>
+</section></div>
+</div></section>
+<section class="sec "><div class="sec__in">
+<div class="sec__head"><div><p class="tag"><span>Produkten</span></p><h2>Skäl, inte en röd procentsats.</h2></div><p class="sec__lead">Skolfie ger inte bara ett svar. Den visar vilka stycken som sticker ut, varför, och var läsningen är svagare.</p></div>
+<div class="pcards">
+<article class="pcard anim">
+<div class="pcard__stage"><video class="bg" muted loop playsinline preload="none" disableremotePlayback poster="../assets/photos/bike-stand-october.jpg" width="720" height="840" aria-hidden="true"><source src="../assets/video/bike-stand-october.webm" type="video/webm"><source src="../assets/video/bike-stand-october.mp4" type="video/mp4"></video><div class="mini mini--doc"><small>Markerade stycken</small>
+<p>The book was good and I liked the ending. <mark class="mk">Moreover, it offers a profound exploration of identity.</mark> I cried a bit at the end, not going to lie.</p></div></div>
+<div class="pcard__txt"><h3>Stycken</h3><p>Långa texter läses i delar, så en text som delvis är AI kan få resultatet Blandad, med styckena markerade.</p></div>
+</article>
+<article class="pcard anim">
+<div class="pcard__stage"><video class="bg" muted loop playsinline preload="none" disableremotePlayback poster="../assets/photos/way-home-january.jpg" width="720" height="840" aria-hidden="true"><source src="../assets/video/way-home-january.webm" type="video/webm"><source src="../assets/video/way-home-january.mp4" type="video/mp4"></video><div class="mini mini--list"><small>Skäl</small>
+<ol><li><b>Rytm</b>Nästan varje mening är lika lång.</li><li><b>Ordval</b>Allmänna fraser, som ”in profound ways”.</li><li><b>Röst</b>Nästan inga personliga detaljer.</li></ol></div></div>
+<div class="pcard__txt"><h3>Skäl</h3><p>Varje resultat kommer med dragen bakom det, med ord som en lärare kan använda med en elev.</p></div>
+</article>
+<article class="pcard anim">
+<div class="pcard__stage"><video class="bg" muted loop playsinline preload="none" disableremotePlayback poster="../assets/photos/schoolyard-autumn.jpg" width="1280" height="712" aria-hidden="true"><source src="../assets/video/schoolyard-autumn.webm" type="video/webm"><source src="../assets/video/schoolyard-autumn.mp4" type="video/mp4"></video><div class="mini mini--warn"><small>Varning</small>
+<span class="state dash"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2.5 2.5"/></svg>Går inte att avgöra</span><p><b>Var extra försiktig.</b> Detektorer flaggar oftare uppsatser av elever som lär sig engelska. Titta på andra underlag först.</p></div></div>
+<div class="pcard__txt"><h3>Varningar</h3><p>Korta texter, andra språk och dolda tecken får en tydlig varning bredvid resultatet.</p></div>
+</article>
+</div>
+</div></section>
+<section class="sec sec--mist"><div class="sec__in">
+<div class="sec__head"><div><p class="tag"><span>Principer</span></p><h2>Byggd för att vara försiktig.</h2></div><p class="sec__lead">Det finns många AI-detektorer. Skolfie är byggd för skolan: den visar hur den kommit fram till resultatet och lämnar beslutet till läraren.</p></div>
+<ol class="prin"><li class="prin__i reveal"><span class="prin__n">01</span><h3>Visar hur den tänker</h3><p>Markerar styckena och dragen bakom ett resultat, inte bara en siffra.</p></li><li class="prin__i reveal"><span class="prin__n">02</span><h3>Säger till när den inte kan avgöra</h3><p>”Går inte att avgöra” är ett vanligt resultat, inte ett fel.</p></li><li class="prin__i reveal"><span class="prin__n">03</span><h3>Försiktig från början</h3><p>Inställd för att inte flagga ärligt arbete, även om det ibland innebär att AI-text slinker igenom.</p></li><li class="prin__i reveal"><span class="prin__n">04</span><h3>Inga externa AI-tjänster</h3><p>Texterna läses av modeller som körs inuti Skolfie, inte av ChatGPT, Gemini eller Claude.</p></li><li class="prin__i reveal"><span class="prin__n">05</span><h3>Tydlig med språk</h3><p>Skolfie läser engelska texter. Andra språk får en varning i stället för en gissning.</p></li><li class="prin__i reveal"><span class="prin__n">06</span><h3>Slutar med ett nästa steg</h3><p>Varje resultat föreslår vad du kan göra, ofta ett kort samtal med eleven.</p></li></ol>
+</div></section>
+<section class="sec " id="how"><div class="sec__in">
+<div class="sec__head"><div><p class="tag"><span>Så fungerar det</span></p><h2>Klistra in. Läs. Prata.</h2></div></div>
+<div class="stepper" id="stepper">
+<div class="stepper__stage"><video class="bg" muted loop playsinline preload="none" disableremotePlayback poster="../assets/photos/winter-evening.jpg" width="1280" height="712" aria-hidden="true"><source src="../assets/video/winter-evening.webm" type="video/webm"><source src="../assets/video/winter-evening.mp4" type="video/mp4"></video>
+<div class="mini mini--app" data-step="1" aria-hidden="true">
+<div class="mini__bar"><i></i><i></i><i></i><span>Skolfie</span></div>
+<div class="mini__l mini__l--1"><div class="mini__paste"><span class="type">Last summer I noticed the heat myself. We swam in the lake in May, and my grandmother said that never happened when she was young.</span><span class="caret"></span></div><div class="mini__btn"><span>Läs texten</span></div></div>
+<div class="mini__l mini__l--2"><div class="mini__parts"><i></i><i></i><i></i><i></i><i></i></div><p>Läser del <b class="count">1</b> av 5</p><span class="scan"></span></div>
+<div class="mini__l mini__l--3"><p>Last summer I noticed the heat myself… <mark class="mk">Climate change represents one of the most complex challenges of our time.</mark></p><span class="state"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13Z" fill="currentColor"/></svg>Blandade mönster</span></div>
+<div class="mini__l mini__l--4"><p class="say">”Hur arbetade du med andra stycket?”</p><ul><li>Läs texten själv först</li><li>Fråga om de markerade styckena</li><li>Titta på utkast och anteckningar</li></ul></div>
+</div>
+</div>
+<ol class="steps2"><li class="step is-on"><button type="button" aria-expanded="true" data-step="1"><span class="step__n">01</span><span class="step__t">Klistra in en text</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button><div class="step__d"><p>Kopiera in en engelsk uppsats eller uppgift i Skolfie. Under 150 ord kommer resultatet med en varning, och under 30 ord ges inget resultat.</p><span class="step__bar"><i></i></span></div></li><li class="step"><button type="button" aria-expanded="false" data-step="2"><span class="step__n">02</span><span class="step__t">Skolfie läser den</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button><div class="step__d"><p>Skolfie läser texten på flera sätt, del för del.</p><span class="step__bar"><i></i></span></div></li><li class="step"><button type="button" aria-expanded="false" data-step="3"><span class="step__n">03</span><span class="step__t">Se resultatet</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button><div class="step__d"><p>Ett av fyra resultat i klarspråk, med de stycken som sticker ut markerade.</p><span class="step__bar"><i></i></span></div></li><li class="step"><button type="button" aria-expanded="false" data-step="4"><span class="step__n">04</span><span class="step__t">Prata med eleven</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button><div class="step__d"><p>Använd de markerade styckena för att fråga hur texten skrevs. Du bestämmer vad som händer sedan.</p><span class="step__bar"><i></i></span></div></li></ol>
+</div>
+</div></section>
+<section class="sec sec--mist"><div class="sec__in">
+<div class="sec__head"><div><p class="tag"><span>För skolor</span></p><h2>Gjord för lärare och skolledare.</h2></div><p class="sec__lead">Skolfie är gjord för svenska skolor, med ett avtal på plats innan någon elevtext läses.</p></div>
+<div class="who">
+<article class="whoc"><figure><video class="bg" muted loop playsinline preload="none" disableremotePlayback poster="../assets/photos/yard-june.jpg" width="1000" height="714" aria-hidden="true"><source src="../assets/video/yard-june.webm" type="video/webm"><source src="../assets/video/yard-june.mp4" type="video/mp4"></video></figure><div><h3>För lärare</h3><p>Klistra in en uppsats, se vad som sticker ut och varför, och använd det för att börja ett samtal, inte avsluta det.</p><a class="arrow" href="how-it-works.html">Så läser den</a></div></article>
+<article class="whoc"><figure><video class="bg" muted loop playsinline preload="none" disableremotePlayback poster="../assets/photos/classroom-morning.jpg" width="720" height="840" aria-hidden="true"><source src="../assets/video/classroom-morning.webm" type="video/webm"><source src="../assets/video/classroom-morning.mp4" type="video/mp4"></video></figure><div><h3>För skolledare</h3><p>Ett enhetligt och dokumenterat sätt att hantera AI-frågor, med personuppgiftsbiträdesavtal och servrar inom EU.</p><a class="arrow" href="schools.html">För skolor</a></div></article>
+</div>
+</div></section>
+<section class="sec " id="faq"><div class="sec__in">
+<div class="sec__head"><div><p class="tag"><span>Frågor</span></p><h2>Frågor från lärare.</h2></div></div>
+<div class="faq"><details><summary>Kan ett resultat från Skolfie bevisa att en elev använt AI?</summary><div><p>Nej. Det kan ingen AI-detektor. Ett resultat är ett underlag för ett samtal med eleven, tillsammans med utkast, anteckningar och det du vet om elevens skrivande.</p></div></details><details><summary>Hur träffsäker är den?</summary><div><p>I våra tester upptäckte Skolfie 99,9 % av AI-skrivna uppsatser och flaggade felaktigt 13 av 10 000 uppsatser skrivna av elever. Inget resultat är ett bevis i sig, utan ett underlag för ett samtal.</p></div></details><details><summary>Fungerar det för texter på svenska?</summary><div><p>Skolfie läser engelska texter. Texter på andra språk får en varning i stället för ett resultat.</p></div></details><details><summary>Var behandlas elevtexterna?</summary><div><p>Bara på servrar inom EU, enligt ett personuppgiftsbiträdesavtal med varje skola. Texterna skickas aldrig till externa AI-tjänster.</p></div></details><details><summary>Kan jag prova med min egen text här?</summary><div><p>Inte på den här sidan. Exemplet ovan använder påhittade texter, så att ingen elevtext klistras in på en öppen webbplats. Lärare använder Skolfie via sin skola.</p></div></details></div>
+</div></section>
+<section class="closing"><video class="bg" muted loop playsinline preload="none" disableremotePlayback poster="../assets/photos/winter-evening.jpg" width="1280" height="712" aria-hidden="true"><source src="../assets/video/winter-evening.webm" type="video/webm"><source src="../assets/video/winter-evening.mp4" type="video/mp4"></video><div><h2>Läs nästa uppsats tillsammans.</h2><p>Berätta om er skola. Vi svarar personligen.</p><a class="pill light" href="contact.html">Kontakta oss</a></div></section>
+</main>
+<footer class="foot">
+<div class="foot__in">
+<div><img src="../assets/logo.svg?v=d2350a08" alt="Skolfie" width="88" height="26"><p>En andra läsning av elevtexter. Ett underlag för samtalet, inte ett bevis.</p></div>
+<div><b>Produkt</b><ul><li><a href="how-it-works.html">Så fungerar det</a></li><li><a href="how-it-works.html#results">Resultat</a></li><li><a href="how-it-works.html#limits">Begränsningar</a></li></ul></div>
+<div><b>Skolor</b><ul><li><a href="schools.html">För skolor</a></li><li><a href="privacy.html">Integritet</a></li><li><a href="contact.html">Kontakt</a></li></ul></div>
+<div><b>Sverige</b><ul><li><span class="js-clock">--:--</span> lokal tid</li><li>Engelska texter</li></ul></div>
+</div>
+<div class="giant" aria-hidden="true"><img src="../assets/logo.svg?v=d2350a08" alt="" width="820" height="242" loading="lazy"></div>
+<div class="legal"><span>© <span class="js-year">2026</span> Skolfie</span></div>
+</footer>
+</body>
+</html>
