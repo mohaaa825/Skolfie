@@ -635,3 +635,7 @@ mark.mk.on, .anim.in mark.mk { background-size: 100% 100%; border-bottom-color: 
   .anim .mini ol li, .anim .mini--warn > * { opacity: 1; transform: none; translate: none; }
 }
 .facts dt, .fold__n, .step__n, .num, .tile .num { font-variant-numeric: lining-nums; }
+@media (min-width: 881px) {
+  .nav__links a.nav__lang { font-size: 13px; letter-spacing: .04em; padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; }
+  .nav__links a.nav__lang:hover { background: var(--mist); }
+}

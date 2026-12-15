@@ -5,6 +5,9 @@
   var doc = document.documentElement;
   doc.classList.add("js");
   var cfg = window.SKOLFIE_CONFIG || {};
+  // Swedish pages set <html lang="sv">; T() picks the right words for text the script writes.
+  var SV = (doc.getAttribute("lang") || "").indexOf("sv") === 0;
+  function T(en, sv) { return SV ? sv : en; }
 
   function safeHttpUrl(value) {
     if (!value) return "";
@@ -64,7 +67,7 @@
   if (toggle && links) {
     var setMenu = function (open) {
       toggle.setAttribute("aria-expanded", String(open));
-      toggle.textContent = open ? "Close" : "Menu";
+      toggle.textContent = open ? T("Close", "Stäng") : T("Menu", "Meny");
       links.classList.toggle("is-open", open);
     };
     var isOpen = function () { return toggle.getAttribute("aria-expanded") === "true"; };
@@ -189,7 +192,7 @@
     var sampleText = function (k) { return S[k].paras.map(plain).join("\n\n"); };
     var updateCount = function () {
       var n = words(ta.value);
-      count.textContent = n + (n === 1 ? " word" : " words") + (n > 0 && n < 30 ? " · at least 30 needed" : n >= 30 && n < 150 ? " · under 150: comes with a warning" : "");
+      count.textContent = n + (n === 1 ? T(" word", " ord") : T(" words", " ord")) + (n > 0 && n < 30 ? T(" · at least 30 needed", " · minst 30 behövs") : n >= 30 && n < 150 ? T(" · under 150: comes with a warning", " · under 150: ger en varning") : "");
     };
     ta.addEventListener("input", function () { current = null; updateCount(); });
     ck.querySelectorAll(".ex").forEach(function (b) {
@@ -197,7 +200,7 @@
         current = b.getAttribute("data-sample");
         ta.value = sampleText(current);
         updateCount();
-        count.textContent = "Excerpt of a made-up text";
+        count.textContent = T("Excerpt of a made-up text", "Utdrag ur en påhittad text");
         run();
       });
     });
@@ -209,7 +212,7 @@
     }
     reset.addEventListener("click", function () { ta.value = ""; current = null; updateCount(); showInput(); });
     goBtn.addEventListener("click", function () {
-      if (!ta.value.trim()) { ta.focus(); count.textContent = "Paste a text or pick an example first."; return; }
+      if (!ta.value.trim()) { ta.focus(); count.textContent = T("Paste a text or pick an example first.", "Klistra in en text eller välj ett exempel först."); return; }
       if (current && ta.value !== sampleText(current)) current = null;
       run();
     });
@@ -220,7 +223,7 @@
       var k = current;
       ck.setAttribute("data-state", "reading");
       inputBox.hidden = true; result.hidden = false; goBtn.parentNode.hidden = true; reset.hidden = true;
-      docMeta.textContent = k ? S[k].meta : "Your text · " + words(ta.value) + " words";
+      docMeta.textContent = k ? S[k].meta : T("Your text · ", "Din text · ") + words(ta.value) + T(" words", " ord");
       docText.replaceChildren();
       if (k) {
         S[k].paras.forEach(function (p) { docText.appendChild(el("p", null, p.replace(/<mark>/g, '<mark class="mk">'))); });
@@ -228,7 +231,7 @@
         ta.value.split(/\n\s*\n/).forEach(function (p) { if (p.trim()) { var e = el("p"); e.textContent = p.trim(); docText.appendChild(e); } });
       }
       docBox.scrollTop = 0;
-      side.innerHTML = '<h3>Reading…</h3><span class="skel"></span><span class="skel s"></span><span class="skel"></span><span class="skel s"></span>';
+      side.innerHTML = '<h3>' + T("Reading…", "Läser…") + '</h3><span class="skel"></span><span class="skel s"></span><span class="skel"></span><span class="skel s"></span>';
       docBox.classList.add("is-reading");
       wait(1500).then(function () {
         docBox.classList.remove("is-reading");
@@ -239,19 +242,19 @@
       }).then(function () {
         side.replaceChildren();
         if (k) {
-          side.appendChild(el("h3", "rise", "Skolfie’s reading"));
+          side.appendChild(el("h3", "rise", T("Skolfie’s reading", "Skolfies läsning")));
           var c = el("div", "pop", S[k].chip); side.appendChild(c.firstChild); 
           side.lastChild.classList.add("pop");
           S[k].reasons.forEach(function (r, i) {
             var d = el("div", "rs rise", "<b></b>"); d.firstChild.textContent = r[0]; d.appendChild(document.createTextNode(r[1]));
             d.style.animationDelay = (motionOK ? 0.15 * (i + 1) : 0) + "s"; side.appendChild(d);
           });
-          var nx = el("div", "rs rise", "<b>Next step</b>"); nx.appendChild(document.createTextNode(S[k].next));
+          var nx = el("div", "rs rise", "<b>" + T("Next step", "Nästa steg") + "</b>"); nx.appendChild(document.createTextNode(S[k].next));
           nx.style.animationDelay = (motionOK ? 0.15 * (S[k].reasons.length + 1) : 0) + "s"; side.appendChild(nx);
         } else {
-          side.appendChild(el("h3", "rise", "Examples only"));
-          side.appendChild(el("p", "rise", "This page only shows made-up examples, so no student text is ever pasted into a public website. Teachers use Skolfie itself through their school."));
-          var a = el("a", "pill small rise", "Get in touch"); a.href = "contact.html"; side.appendChild(a);
+          side.appendChild(el("h3", "rise", T("Examples only", "Bara exempel")));
+          side.appendChild(el("p", "rise", T("This page only shows made-up examples, so no student text is ever pasted into a public website. Teachers use Skolfie itself through their school.", "Den här sidan visar bara påhittade exempel, så att ingen elevtext klistras in på en öppen webbplats. Lärare använder Skolfie via sin skola.")));
+          var a = el("a", "pill small rise", T("Get in touch", "Kontakta oss")); a.href = "contact.html"; side.appendChild(a);
         }
         ck.setAttribute("data-state", "done");
         reset.hidden = false;
@@ -354,11 +357,11 @@
     var outMsg = document.getElementById("pilot-msg");
     var copyBtn = document.getElementById("pilot-copy");
     var submit = form.querySelector('button[type="submit"]');
-    if (!hasEmail && submit) submit.textContent = "Prepare my request";
+    if (!hasEmail && submit) submit.textContent = T("Prepare my request", "Förbered mitt meddelande");
 
     var labels = {
-      name: "Name", role: "Role", school: "School", municipality: "Municipality",
-      email: "Email", teachers: "Teachers who would take part", message: "Message",
+      name: T("Name", "Namn"), role: T("Role", "Roll"), school: T("School", "Skola"), municipality: T("Municipality", "Kommun"),
+      email: T("Email", "E-post"), teachers: T("Teachers who would take part", "Lärare som kan vara med"), message: T("Message", "Meddelande"),
     };
 
     function setError(field, text) {
@@ -376,20 +379,20 @@
         v[k] = el ? String(el.value || "").trim() : "";
       });
       var firstBad = null;
-      [["name", "Please write your name."], ["school", "Please write the name of your school."]].forEach(function (p) {
+      [["name", T("Please write your name.", "Skriv ditt namn.")], ["school", T("Please write the name of your school.", "Skriv namnet på er skola.")]].forEach(function (p) {
         var bad = !v[p[0]];
         setError(p[0], bad ? p[1] : "");
         if (bad && !firstBad) firstBad = p[0];
       });
       var emailOk = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(v.email);
-      setError("email", emailOk ? "" : "Please write an email address we can reply to.");
+      setError("email", emailOk ? "" : T("Please write an email address we can reply to.", "Skriv en e-postadress vi kan svara till."));
       if (!emailOk && !firstBad) firstBad = "email";
       var consent = form.elements.consent;
-      setError("consent", consent && consent.checked ? "" : "Please tick the box so we may reply to you.");
+      setError("consent", consent && consent.checked ? "" : T("Please tick the box so we may reply to you.", "Kryssa i rutan så att vi får svara dig."));
       if (consent && !consent.checked && !firstBad) firstBad = "consent";
       if (firstBad) { form.elements[firstBad].focus(); return; }
 
-      var lines = ["Skolfie for our school", ""];
+      var lines = [T("Skolfie for our school", "Skolfie för vår skola"), ""];
       Object.keys(labels).forEach(function (k) { if (v[k]) lines.push(labels[k] + ": " + v[k]); });
       var body = lines.join("\n");
       var subject = "Skolfie: " + v.school;
@@ -397,10 +400,10 @@
       outText.textContent = body;
       out.hidden = false;
       if (hasEmail) {
-        outMsg.textContent = "Your email app should open with this message. If it doesn't, copy the text and send it to " + email + ".";
+        outMsg.textContent = T("Your email app should open with this message. If it doesn't, copy the text and send it to ", "Din e-postapp bör öppnas med det här meddelandet. Om den inte gör det, kopiera texten och skicka den till ") + email + ".";
         window.location.href = "mailto:" + email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
       } else {
-        outMsg.textContent = "Our email address isn't on this page yet, so nothing has been sent. Copy the text and keep it until the address appears here.";
+        outMsg.textContent = T("Nothing has been sent yet. Copy the text below and send it to us by email.", "Inget har skickats än. Kopiera texten nedan och skicka den till oss med e-post.");
       }
       out.focus();
     });
@@ -408,7 +411,7 @@
     if (copyBtn) {
       copyBtn.addEventListener("click", function () {
         var text = outText.textContent;
-        var done = function () { copyBtn.textContent = "Copied"; setTimeout(function () { copyBtn.textContent = "Copy text"; }, 2000); };
+        var done = function () { copyBtn.textContent = T("Copied", "Kopierat"); setTimeout(function () { copyBtn.textContent = T("Copy text", "Kopiera text"); }, 2000); };
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(done, function () {});
         } else {
