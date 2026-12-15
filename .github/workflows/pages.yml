@@ -28,9 +28,11 @@ jobs:
         with:
           persist-credentials: false
       - uses: actions/configure-pages@v5
+      # Publish the site only: README.md is notes for us, not for visitors.
+      - run: cp -r website _site && rm _site/README.md
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: website
+          path: _site
 
   deploy:
     needs: build
