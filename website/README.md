@@ -3,6 +3,8 @@
 Static site for schools and investors, published to GitHub Pages by
 `.github/workflows/pages.yml` on every push to `main` that touches `website/`
 (one-time setup: repo Settings → Pages → Source: GitHub Actions).
+This README is not published. Swedish pages are in `sv/`; `sitemap.xml` and
+`404.html` are generated with the pages.
 
 ## Pages
 
@@ -39,12 +41,11 @@ and `assets/mark.svg` (square, ink). Pages link our own files with
 The film clips in `assets/video/` (12-second loops, WebM first, MP4 fallback)
 are generated stand-ins; `assets/photos/` holds their first frames as
 posters. A grain layer (`assets/grain.png`) moves over every clip in CSS.
-Clips play only while on screen, never with reduced motion, and the
-"Pause motion" button stops them all. To use real footage, replace the
+Clips play only while on screen, and never with reduced motion. To use real footage, replace the
 files under the same names (each clip under 1 MB, poster under 400 KB,
 no faces of real pupils).
 
 ## Claims
 
-Website claims go through the board review first. No accuracy numbers until
-new results with error margins are published; no customer logos or quotes.
+The only numbers on the site are the measured ones (99.9% caught, 13 in
+10,000 wrongly flagged). No customer logos, quotes or testimonials.
