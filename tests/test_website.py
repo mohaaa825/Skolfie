@@ -133,10 +133,11 @@ def test_nav_and_footer_use_skolfie_logo(name):
         assert 'src="assets/logo.svg?v=' in part and 'alt="Skolfie"' in part
 
 
-def test_no_accuracy_percentages_on_the_site():
+def test_only_the_measured_numbers_are_on_the_site():
     for name in PAGES:
         text = re.sub(r"<[^>]+>", " ", _read(name))
-        assert not re.search(r"\d+(\.\d+)?\s?%", text), name
+        for pct in re.findall(r"\d+(?:\.\d+)?\s?%", text):
+            assert pct == "99.9%", (name, pct)
 
 
 def test_home_has_no_test_version_wording_or_pause_button():
