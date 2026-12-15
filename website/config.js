@@ -6,5 +6,5 @@
 //   never to a public share link such as gradio.live.
 window.SKOLFIE_CONFIG = {
   appUrl: "",
-  contactEmail: "",
+  contactEmail: "info@skolfie.se",
 };

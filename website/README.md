@@ -20,8 +20,8 @@ The header and footer are repeated in every page; change them in all five.
 
 ## Settings
 
-`config.js` holds `contactEmail` and `appUrl`, both empty by default.
-Set `contactEmail` before launch, or the form can only show text to copy.
+`config.js` holds `contactEmail` (info@skolfie.se) and `appUrl` (empty).
+The address is also written into the footer, contact and privacy pages by the generator.
 Only set `appUrl` to a checker that is safe for real student texts.
 
 ## Brand
