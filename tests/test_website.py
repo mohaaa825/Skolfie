@@ -143,3 +143,21 @@ def test_home_has_no_test_version_wording_or_pause_button():
     html = (SITE / "index.html").read_text(encoding="utf-8")
     assert "test version" not in html.lower()
     assert "js-motion" not in html and "Pause motion" not in html
+
+
+def test_site_reads_as_finished_product():
+    banned = ["early pilot", "test version", "for now", "founding-school pilot",
+              "join the pilot", "re-measur", "next version", "· draft", "planned",
+              "google colab", 'id="testing"', "#testing"]
+    for name in PAGES:
+        html = _read(name).lower()
+        for word in banned:
+            assert word not in html, (name, word)
+
+
+def test_principles_are_light_and_icon_free():
+    html = (SITE / "index.html").read_text(encoding="utf-8")
+    assert "sec--dark" not in html
+    start = html.index('class="prin"')
+    block = html[start:html.index("</ol>", start)]
+    assert "<svg" not in block and block.count('class="prin__i') == 6

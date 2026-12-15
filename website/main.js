@@ -1,5 +1,5 @@
 // Skolfie website behaviour: menu, app link and email from config.js,
-// the example tabs, the pilot form, the Stockholm clock and gentle reveals.
+// the example tabs, the contact form, the Stockholm clock and gentle reveals.
 (function () {
   "use strict";
   var doc = document.documentElement;
@@ -249,9 +249,9 @@
           var nx = el("div", "rs rise", "<b>Next step</b>"); nx.appendChild(document.createTextNode(S[k].next));
           nx.style.animationDelay = (motionOK ? 0.15 * (S[k].reasons.length + 1) : 0) + "s"; side.appendChild(nx);
         } else {
-          side.appendChild(el("h3", "rise", "Demo only"));
-          side.appendChild(el("p", "rise", "This page can’t read your own text yet. It shows made-up examples, and the live checker opens for pilot schools first."));
-          var a = el("a", "pill small rise", "Join the pilot"); a.href = "contact.html"; side.appendChild(a);
+          side.appendChild(el("h3", "rise", "Examples only"));
+          side.appendChild(el("p", "rise", "This page only shows made-up examples, so no student text is ever pasted into a public website. Teachers use Skolfie itself through their school."));
+          var a = el("a", "pill small rise", "Get in touch"); a.href = "contact.html"; side.appendChild(a);
         }
         ck.setAttribute("data-state", "done");
         reset.hidden = false;
@@ -389,10 +389,10 @@
       if (consent && !consent.checked && !firstBad) firstBad = "consent";
       if (firstBad) { form.elements[firstBad].focus(); return; }
 
-      var lines = ["Founding-school pilot: interest", ""];
+      var lines = ["Skolfie for our school", ""];
       Object.keys(labels).forEach(function (k) { if (v[k]) lines.push(labels[k] + ": " + v[k]); });
       var body = lines.join("\n");
-      var subject = "Skolfie pilot: " + v.school;
+      var subject = "Skolfie: " + v.school;
 
       outText.textContent = body;
       out.hidden = false;
