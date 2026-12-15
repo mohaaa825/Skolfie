@@ -161,3 +161,12 @@ def test_principles_are_light_and_icon_free():
     start = html.index('class="prin"')
     block = html[start:html.index("</ol>", start)]
     assert "<svg" not in block and block.count('class="prin__i') == 6
+
+
+def test_site_does_not_expose_model_internals():
+    secret = ["deberta", "burrows", "delta", "130 measurable", "combiner", "calibrat",
+              "sixty words", "fine-tuned", "predictability", "look-alike letters"]
+    for name in PAGES:
+        html = _read(name).lower()
+        for word in secret:
+            assert word not in html, (name, word)
