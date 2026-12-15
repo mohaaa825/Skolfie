@@ -93,7 +93,8 @@ def test_fonts_are_self_hosted():
 def test_config_ships_without_links_or_secrets():
     cfg = _read("config.js")
     assert re.search(r'appUrl:\s*""', cfg)
-    assert re.search(r'contactEmail:\s*""', cfg)
+    # Only the company's public inbox, never a personal address.
+    assert re.search(r'contactEmail:\s*"info@skolfie\.se"', cfg)
     assert "gradio.live" not in cfg.split("window.SKOLFIE_CONFIG", 1)[1]
 
 
