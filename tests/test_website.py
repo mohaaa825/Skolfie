@@ -9,6 +9,7 @@ from pathlib import Path
 import pytest
 
 SITE = Path(__file__).resolve().parents[1] / "website"
+PUBLIC_URL = "https://mohaaa825.github.io/Skolfie/"
 PAGES = ("index.html", "how-it-works.html", "schools.html", "privacy.html", "contact.html")
 
 
@@ -75,7 +76,8 @@ def test_local_assets_only(name):
     for src in c.srcs:
         assert not src.startswith(("http", "//")), f"external resource {src}"
         assert (SITE / src.split("?", 1)[0]).is_file(), src
-    assert not [h for h in c.hrefs if h.startswith("http")], "no third-party links or fonts"
+    external = [h for h in c.hrefs if h.startswith("http") and not h.startswith(PUBLIC_URL)]
+    assert not external, "no third-party links or fonts"
     assert not c.imgs_without_alt
 
 
@@ -185,3 +187,30 @@ def test_swedish_pages_exist_and_resolve():
             assert (sv.parent / ref).resolve().exists(), (name, ref)
         en = (SITE / name).read_text(encoding="utf-8")
         assert f'href="sv/{name}" hreflang="sv"' in en, name
+
+
+@pytest.mark.parametrize("name", PAGES)
+def test_google_search_tags_use_full_urls(name):
+    """Google ignores relative hreflang; each page names itself as canonical, in both languages."""
+    for lang, path in (("en", name), ("sv", "sv/" + name)):
+        html = (SITE / path).read_text(encoding="utf-8")
+        tail = "" if name == "index.html" else name
+        page_url = PUBLIC_URL + ("sv/" if lang == "sv" else "") + tail
+        assert f'<link rel="canonical" href="{page_url}">' in html
+        for code in ("en", "sv", "x-default"):
+            m = re.search(rf'<link rel="alternate" hreflang="{code}" href="([^"]+)">', html)
+            assert m and m.group(1).startswith(PUBLIC_URL), (path, code)
+        assert html.count('rel="canonical"') == 1
+        assert '<meta name="description"' in html and "<title>" in html
+
+
+def test_sitemap_and_404():
+    sitemap = (SITE / "sitemap.xml").read_text(encoding="utf-8")
+    assert sitemap.count("<loc>") == 2 * len(PAGES)
+    for name in PAGES:
+        path = "" if name == "index.html" else name
+        assert f"<loc>{PUBLIC_URL}{path}</loc>" in sitemap
+        assert f"<loc>{PUBLIC_URL}sv/{path}</loc>" in sitemap
+    page404 = (SITE / "404.html").read_text(encoding="utf-8")
+    assert '<meta name="robots" content="noindex">' in page404
+    assert '<base href="/Skolfie/">' in page404
