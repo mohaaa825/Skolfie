@@ -493,9 +493,6 @@ mark.mk.on, .anim.in mark.mk { background-size: 100% 100%; border-bottom-color: 
 .sec__lead { font-size: 17px; max-width: 40ch; color: var(--zinc); justify-self: end; }
 .sec__side { justify-self: end; }
 @media (max-width: 860px) { .sec__head { grid-template-columns: 1fr; } .sec__lead, .sec__side { justify-self: start; } }
-.tag { margin: 0 0 18px; }
-.tag span { display: inline-block; font: 400 13.5px/1 var(--sans); padding: 6px 8px; background: linear-gradient(transparent 8%, rgba(255,213,11,.55) 8%, rgba(255,213,11,.55) 94%, transparent 94%); position: relative; }
-.tag span::before { content: ""; position: absolute; left: -3px; top: -3px; width: 5px; height: 5px; background: var(--ink); }
 
 /* fold */
 .fold { display: flex; gap: 10px; min-height: 520px; }
