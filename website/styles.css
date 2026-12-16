@@ -637,3 +637,36 @@ mark.mk.on, .anim.in mark.mk { background-size: 100% 100%; border-bottom-color: 
   .nav__links a.nav__lang { font-size: 13px; letter-spacing: .04em; padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; }
   .nav__links a.nav__lang:hover { background: var(--mist); }
 }
+
+/* ---------- motion, added 2026-12 ----------
+   Page openings fade up in order, the hero numbers count up, the example
+   windows replay a reading while on screen, and "Reading…" shimmers.
+   All of it is off with reduced motion. */
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes shine { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .js .hx__copy > *, .js .hx__stage, .js .hero.page > * { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
+  .js .hx__copy > :nth-child(2), .js .hero.page > :nth-child(2) { animation-delay: .08s; }
+  .js .hx__copy > :nth-child(3), .js .hero.page > :nth-child(3) { animation-delay: .16s; }
+  .js .hx__copy > :nth-child(4), .js .hero.page > :nth-child(4) { animation-delay: .24s; }
+  .js .hx__copy > :nth-child(5), .js .hero.page > :nth-child(5) { animation-delay: .32s; }
+  .js .hx__stage { animation-delay: .25s; animation-duration: .9s; }
+
+  .win.play .win__doc small, .win.play .win__doc p, .win.play .win__title, .win.play .state, .win.play .rs {
+    opacity: 0; transform: translateY(6px); transition: opacity .5s ease, transform .5s ease;
+  }
+  .win.play .on { opacity: 1 !important; transform: none !important; }
+  .win.play mark {
+    background-repeat: no-repeat; background-size: 0% 100%; border-bottom-color: transparent;
+    transition: background-size .8s ease, border-color .3s .5s;
+  }
+  .win.play mark.on { background-size: 100% 100%; border-bottom-color: var(--yellow-line); }
+  .win.play.out .on { opacity: 0 !important; transition-duration: .6s; }
+  .win.play.out mark.on { background-size: 0% 100%; }
+
+  .shine {
+    background: linear-gradient(100deg, var(--ink) 35%, #A1A1AA 50%, var(--ink) 65%) 0 0 / 250% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: shine 1.6s linear infinite;
+  }
+}

@@ -134,6 +134,59 @@
     reveals.forEach(function (el) { el.classList.add("in"); });
   }
 
+  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Hero numbers count up once, keeping their own format ("99.9%", "99,9 %", "13").
+  if (!still) {
+    document.querySelectorAll(".facts dt").forEach(function (dt) {
+      var text = dt.textContent;
+      var m = text.match(/^(\D*)(\d+)(?:([.,])(\d+))?(.*)$/);
+      if (!m || Number(m[2]) === 0) return;
+      var decimals = m[4] ? m[4].length : 0;
+      var target = Number(m[2] + (m[4] ? "." + m[4] : ""));
+      var t0 = null;
+      dt.setAttribute("aria-label", text);
+      dt.textContent = m[1] + (0).toFixed(decimals).replace(".", m[3] || ".") + m[5];
+      function frame(t) {
+        if (t0 === null) t0 = t;
+        var k = Math.min(1, (t - t0) / 1400);
+        var v = (target * (1 - Math.pow(1 - k, 3))).toFixed(decimals);
+        if (m[3]) v = v.replace(".", m[3]);
+        dt.textContent = k < 1 ? m[1] + v + m[5] : text;
+        if (k < 1) requestAnimationFrame(frame);
+      }
+      setTimeout(function () { requestAnimationFrame(frame); }, 450);
+    });
+  }
+
+  // Example windows replay a reading while on screen: text, marked passages, then the result.
+  if (!still && "IntersectionObserver" in window) {
+    document.querySelectorAll(".win").forEach(function (win) {
+      var steps = Array.prototype.slice.call(win.querySelectorAll(
+        ".win__doc small, .win__doc p, .win__doc mark, .win__title, .state, .rs"));
+      var timers = [];
+      function clear() { timers.forEach(clearTimeout); timers = []; }
+      function cycle() {
+        win.classList.remove("out");
+        steps.forEach(function (el) { el.classList.remove("on"); });
+        steps.forEach(function (el, i) {
+          timers.push(setTimeout(function () { el.classList.add("on"); }, 300 + i * 420));
+        });
+        var shown = 300 + steps.length * 420;
+        timers.push(setTimeout(function () { win.classList.add("out"); }, shown + 4200));
+        timers.push(setTimeout(cycle, shown + 5000));
+      }
+      win.classList.add("play");
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          clear();
+          if (en.isIntersecting) { cycle(); }
+          else { steps.forEach(function (el) { el.classList.add("on"); }); win.classList.remove("out"); }
+        });
+      }, { threshold: 0.25 }).observe(win);
+    });
+  }
+
   // Film clips: play only while on screen, and never for reduced motion.
   var clips = Array.prototype.slice.call(document.querySelectorAll("video.bg, .film video"));
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -231,7 +284,7 @@
         ta.value.split(/\n\s*\n/).forEach(function (p) { if (p.trim()) { var e = el("p"); e.textContent = p.trim(); docText.appendChild(e); } });
       }
       docBox.scrollTop = 0;
-      side.innerHTML = '<h3>' + T("Reading…", "Läser…") + '</h3><span class="skel"></span><span class="skel s"></span><span class="skel"></span><span class="skel s"></span>';
+      side.innerHTML = '<h3 class="shine">' + T("Reading…", "Läser…") + '</h3><span class="skel"></span><span class="skel s"></span><span class="skel"></span><span class="skel s"></span>';
       docBox.classList.add("is-reading");
       wait(1500).then(function () {
         docBox.classList.remove("is-reading");
