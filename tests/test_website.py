@@ -48,8 +48,36 @@ def _page(name: str) -> _Collector:
     return c
 
 
+def _canonical_href(name: str) -> str:
+    """Public path for a site file: / and /sv/ for home, .html for inner pages."""
+    if name == "index.html":
+        return "/"
+    if name == "sv/index.html":
+        return "/sv/"
+    return "/" + name
+
+
+def _local_file(page: str, href: str) -> Path:
+    path = href.partition("#")[0].split("?", 1)[0]
+    if not path:
+        return SITE / page
+    if path.startswith("/"):
+        rel = path.lstrip("/")
+        if not rel or path.endswith("/"):
+            return SITE / rel / "index.html"
+        return SITE / rel
+    return ((SITE / page).parent / path).resolve()
+
+
+def _site_name(path: Path) -> str:
+    return path.resolve().relative_to(SITE.resolve()).as_posix()
+
+
 def test_files_exist():
-    names = PAGES + ("styles.css", "main.js", "config.js", "assets/logo.svg", "assets/icon.svg")
+    names = PAGES + (
+        "styles.css", "main.js", "config.js", "robots.txt", "sitemap.xml",
+        "assets/logo.svg", "assets/icon.svg",
+    )
     for name in names:
         assert (SITE / name).is_file(), name
 
@@ -60,12 +88,11 @@ def test_links_and_anchors_resolve(name):
     for href in c.hrefs:
         if href.startswith(("http", "mailto:")) or href == "#":
             continue
-        path, _, frag = href.partition("#")
-        path = path.split("?", 1)[0]
-        target = path or name
-        assert (SITE / target).is_file(), href
+        target = _local_file(name, href)
+        assert target.is_file(), href
+        frag = href.partition("#")[2]
         if frag:
-            assert frag in _page(target).ids, href
+            assert frag in _page(_site_name(target)).ids, href
     for target in c.controls:
         assert target in c.ids, target
 
@@ -178,16 +205,16 @@ def test_site_does_not_expose_model_internals():
 
 def test_swedish_pages_exist_and_resolve():
     for name in PAGES:
-        sv = SITE / "sv" / name
-        html = sv.read_text(encoding="utf-8")
+        sv_name = "sv/" + name
+        html = _read(sv_name)
         assert '<html lang="sv">' in html, name
-        assert f'href="../{name}" hreflang="en"' in html, name
+        assert f'href="{_canonical_href(name)}" hreflang="en"' in html, name
         for ref in re.findall(r'(?:src|href|poster)="([^"#?]+)', html):
             if ref.startswith(("http", "mailto:", "data:")):
                 continue
-            assert (sv.parent / ref).resolve().exists(), (name, ref)
-        en = (SITE / name).read_text(encoding="utf-8")
-        assert f'href="sv/{name}" hreflang="sv"' in en, name
+            assert _local_file(sv_name, ref).exists(), (name, ref)
+        en = _read(name)
+        assert f'href="{_canonical_href("sv/" + name)}" hreflang="sv"' in en, name
 
 
 @pytest.mark.parametrize("name", PAGES)
@@ -215,3 +242,34 @@ def test_sitemap_and_404():
     page404 = (SITE / "404.html").read_text(encoding="utf-8")
     assert '<meta name="robots" content="noindex">' in page404
     assert '<base href="/">' in page404
+
+
+def test_robots_txt_allows_crawling_and_points_at_sitemap():
+    robots = (SITE / "robots.txt").read_text(encoding="utf-8")
+    assert "User-agent: *" in robots
+    assert "Allow: /" in robots
+    assert "Disallow:" not in robots
+    assert f"Sitemap: {PUBLIC_URL}sitemap.xml" in robots
+
+
+def test_internal_page_links_match_canonical_urls():
+    """Crawlers should only see the URLs named by canonical tags and the sitemap."""
+    pages = list(PAGES) + ["sv/" + name for name in PAGES] + ["404.html"]
+    for page in pages:
+        html = _read(page)
+        if page != "404.html":
+            expected = PUBLIC_URL.rstrip("/") + _canonical_href(page)
+            assert f'<link rel="canonical" href="{expected}">' in html, page
+        for href in re.findall(r'<a\b[^>]*\bhref="([^"]+)"', html):
+            if href.startswith(("http://", "https://", "mailto:", "#")):
+                continue
+            path = href.partition("#")[0]
+            assert path in ("/", "/sv/") or path.endswith(".html"), (page, href)
+            assert "index.html" not in path, (page, href)
+            target = _local_file(page, href)
+            assert target.is_file(), (page, href)
+            if target.suffix == ".html":
+                assert path == _canonical_href(_site_name(target)), (page, href)
+            frag = href.partition("#")[2]
+            if frag:
+                assert frag in _page(_site_name(target)).ids, (page, href)

@@ -5,8 +5,22 @@ Static site for schools and investors, published to GitHub Pages by
 (one-time setup: repo Settings → Pages → Source: GitHub Actions).
 Live at https://skolfie.com/ (custom domain in the same settings); skolfie.se
 redirects there through the `skolfie-se-redirect` repo.
-This README is not published. Swedish pages are in `sv/`; `sitemap.xml` and
-`404.html` are generated with the pages.
+This README is not published. Swedish pages are in `sv/`; `sitemap.xml`,
+`robots.txt` and `404.html` ship with the pages.
+
+## Canonical URLs
+
+Search engines should index one URL per page:
+
+| Page | Canonical URL |
+|---|---|
+| English home | `https://skolfie.com/` |
+| Swedish home | `https://skolfie.com/sv/` |
+| Inner pages | `https://skolfie.com/<page>.html` and `https://skolfie.com/sv/<page>.html` |
+
+Internal links, `rel=canonical`, `hreflang`, Open Graph `og:url` and
+`sitemap.xml` all use those addresses. `robots.txt` allows crawling and
+points at the sitemap.
 
 ## Pages
 

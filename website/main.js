@@ -47,10 +47,21 @@
     el.textContent = String(new Date().getFullYear());
   });
 
-  // Mark the current page in the menu.
-  var here = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+  // Mark the current page in the menu. Canonical paths are / and /sv/ for the
+  // home pages and the .html URL for every inner page.
+  function canonicalPath(pathname) {
+    var path = String(pathname || "/").split("?")[0].toLowerCase();
+    if (path.slice(-11) === "/index.html") path = path.slice(0, -10);
+    if (path.length > 1 && path.slice(-1) === "/") path = path.slice(0, -1);
+    if (path.slice(-5) === ".html") path = path.slice(0, -5);
+    return path || "/";
+  }
+  var here = canonicalPath(location.pathname);
   document.querySelectorAll(".nav__links a:not(.pill)").forEach(function (a) {
-    if ((a.getAttribute("href") || "").toLowerCase() === here) a.setAttribute("aria-current", "page");
+    var href = a.getAttribute("href") || "";
+    if (href.charAt(0) === "/" && canonicalPath(href.split("#")[0]) === here) {
+      a.setAttribute("aria-current", "page");
+    }
   });
 
   // Header border once the page scrolls.
@@ -307,7 +318,7 @@
         } else {
           side.appendChild(el("h3", "rise", T("Examples only", "Bara exempel")));
           side.appendChild(el("p", "rise", T("This page only shows made-up examples, so no student text is ever pasted into a public website. Teachers use Skolfie itself through their school.", "Den här sidan visar bara påhittade exempel, så att ingen elevtext klistras in på en öppen webbplats. Lärare använder Skolfie via sin skola.")));
-          var a = el("a", "pill small rise", T("Get in touch", "Kontakta oss")); a.href = "contact.html"; side.appendChild(a);
+          var a = el("a", "pill small rise", T("Get in touch", "Kontakta oss")); a.href = SV ? "/sv/contact.html" : "/contact.html"; side.appendChild(a);
         }
         ck.setAttribute("data-state", "done");
         reset.hidden = false;
