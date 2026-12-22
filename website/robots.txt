@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://skolfie.com/sitemap.xml
